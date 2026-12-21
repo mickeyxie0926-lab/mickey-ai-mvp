@@ -678,7 +678,7 @@ function updateOptics() {
     document.getElementById(id).setAttribute("y2", 160);
   });
   document.getElementById("focusDot").setAttribute("cx", focusX);
-  document.getElementById("focusLabel").setAttribute("x", Math.max(270, Math.min(358, focusX - 122)));
+  document.getElementById("focusLabel").setAttribute("x", Math.max(255, Math.min(312, focusX - 158)));
 
   document.getElementById("axialVal").textContent = axial.toFixed(1) + " mm" + (axial === 24 ? "（正视参考）" : (axial > 24 ? "（偏长）" : "（偏短）"));
   document.getElementById("powerVal").textContent = (power === 0 ? "标准（0.0 D）" : (power > 0 ? "偏强（+" + power.toFixed(1) + " D）" : "偏弱（" + power.toFixed(1) + " D）"));
