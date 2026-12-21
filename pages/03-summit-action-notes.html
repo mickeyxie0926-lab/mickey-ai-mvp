@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大型峰会 15 课系统学习与转化笔记范式 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.tier-stat {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 14px 16px;
+  background: var(--md-surface);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+}
+.tier-stat.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+.tier-stat.active .kpi-label, .tier-stat.active .kpi-sub { color: #CBD7EA; }
+.tier-stat.active .kpi-val { color: #FFB27A; }
+.action-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.action-card {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+  background: var(--md-paper);
+}
+.action-card h3 { margin: 8px 0; font-size: 1.0625rem; color: var(--md-navy); }
+.phase-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.phase-col {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 18px;
+  background: var(--md-surface);
+}
+.phase-col h3 { margin: 0 0 10px; color: var(--md-navy); font-size: 1.0625rem; }
+@media screen and (max-width: 900px) {
+  .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .action-list, .phase-row { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <span>第 03 / 12 项 · 多课峰会到业务落地的转化架构</span>
+    </div>
+    <h1>大型峰会 15 课系统学习与转化笔记范式</h1>
+    <p class="lead-box">解决「花大成本参加行业峰会、拍了几百张课件照片，回来却消化不了」的问题：不按时间流水账堆摘要，把多门大课重组为「共识、课程、四层行动分流、90 天嵌入排期」，让管理层、老板和一线各取所需。</p>
+  </section>
+
+  
+  <section class="navy-band">
+    <h2 style="font-size:1.35rem;margin-bottom:8px;">大型外部峰会学完为什么总落不了地？</h2>
+    <p style="margin:0;">普通笔记止步于「摘抄金句」，老板看不出要投多少钱、团队不知道周一干什么。这套标杆做法把 15 门大课、300+ 页现场课件和录音，压缩进一条四段转化链：<strong>行业坐标共识 → 按议题重组逐课精读 → 四层决策分流（印证 / 补强 / 新增 / 拍板）→ 不增场次的 90 天嵌入排期</strong>。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>核心引擎：四层转化分流器（点击切换查看对应行动）</h2>
+      <p>把海量听课启发按「要不要动、动多大、谁拍板」四档切开，直接对接周会议程</p>
+    </div>
+
+    <div class="tier-grid" role="group" aria-label="四层行动筛选">
+      <button type="button" class="tier-stat active" data-tier="全部" aria-pressed="true">
+        <div class="kpi-label">全部转化事项</div>
+        <div class="kpi-val">8 项</div>
+        <div class="kpi-sub">示范全景视图</div>
+      </button>
+      <button type="button" class="tier-stat" data-tier="印证" aria-pressed="false">
+        <div class="kpi-label">第一层 · 印证</div>
+        <div class="kpi-val">2 项</div>
+        <div class="kpi-sub">方向已被验证，稳住不动</div>
+      </button>
+      <button type="button" class="tier-stat" data-tier="补强" aria-pressed="false">
+        <div class="kpi-label">第二层 · 补强</div>
+        <div class="kpi-val">3 项</div>
+        <div class="kpi-sub">小改即生效，30 天落地</div>
+      </button>
+      <button type="button" class="tier-stat" data-tier="新增" aria-pressed="false">
+        <div class="kpi-label">第三/四层 · 新增与拍板</div>
+        <div class="kpi-val">3 项</div>
+        <div class="kpi-sub">需资源或先试点算账</div>
+      </button>
+    </div>
+
+    <div id="actionList" class="action-list"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>三大落地原则：不新增培训场次，塞进现有节奏</h2>
+      <p>避免「听完峰会搞一场运动，两周后全忘光」</p>
+    </div>
+    <div class="phase-row">
+      <div class="phase-col">
+        <span class="tag tag-ok">第 1–30 天 · 轻嵌入</span>
+        <h3 style="margin-top:10px;">直接入库，借船出海</h3>
+        <p style="margin:0;font-size:0.9375rem;">把立即可用的三步话术卡与白话翻译直接嵌进既有晨会和周例会，不另开新会、不增一线负担。</p>
+      </div>
+      <div class="phase-col">
+        <span class="tag tag-warm">第 31–60 天 · 标尺自评</span>
+        <h3 style="margin-top:10px;">先用外部标准做内部体检</h3>
+        <p style="margin:0;font-size:0.9375rem;">把峰会带回来的行业标准拆成自评清单，挑 2 家示范门店先做对照摸底，找出最值钱的补强点。</p>
+      </div>
+      <div class="phase-col">
+        <span class="tag tag-navy">第 61–90 天 · 小步试点</span>
+        <h3 style="margin-top:10px;">试点过关再复制，绝不盲目铺开</h3>
+        <p style="margin:0;font-size:0.9375rem;">涉及新工具或新流程的「新增 / 拍板」项，先限定周期和对照指标跑通最小闭环，拿结果再扩面。</p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页为公开演示脱敏版本，涉及的门店名称、课程条目、人物角色与经营数据均为模拟示例，仅用于呈现结构设计与交互方法。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="02-clinical-study-notes.html">← 上一项：结构化课程学习笔记范式</a><a class="pager-link" href="04-partner-store-review.html">下一项：伙伴门店经营阶段复盘系统 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const ACTIONS = [{"tier": "印证", "tag": "方向一致 · 稳住节奏", "title": "专业诊疗标准化与长期档案沉淀", "detail": "行业头部机构普遍把单次配镜转向长期眼健康建档，印证既有服务主线方向正确，无需推翻重来。", "horizon": "持续坚持", "owner": "专业线"}, {"tier": "印证", "tag": "方向一致 · 稳住节奏", "title": "线上学练与线下跟诊双轨并行", "detail": "只听课不跟诊难以改变门店动作，既有「学 → 练 → 现场检核」闭环与前沿机构共识高度重合。", "horizon": "持续坚持", "owner": "培训线"}, {"tier": "补强", "tag": "小步快跑 · 30 天可落", "title": "把模糊口头嘱咐改成三步可视化讲解卡", "detail": "借鉴跨行业精细化沟通法，在复查解释时引入固定三步话术卡片，零额外预算即可全店推广。", "horizon": "第 1 个月", "owner": "一线团队"}, {"tier": "补强", "tag": "小步快跑 · 30 天可落", "title": "给峰会高频术语补齐一线白话翻译库", "detail": "提炼 15 门课中最易讲深奥的 12 个专业概念，写成家长 10 秒听懂的日常比喻嵌入常规晨会。", "horizon": "第 1 个月", "owner": "培训线"}, {"tier": "补强", "tag": "小步快跑 · 30 天可落", "title": "引入外部行业分级标准做一次零成本自评", "detail": "先拿公开分级指标逐条自检，把差距可视化成改进清单，再决定是否申请正式挂牌。", "horizon": "第 2 个月", "owner": "质量管理"}, {"tier": "新增", "tag": "中等投入 · 需排资源", "title": "试点「AI 数字辅助 + 人工把关」人机分工清单", "detail": "参考跨行业数字化运营案例，明确哪些标准回复与建档由 AI 预填、哪些专业判断必须由医生确认。", "horizon": "第 2–3 个月", "owner": "运营 + IT"}, {"tier": "新增", "tag": "中等投入 · 需排资源", "title": "建立季度案例共创工作坊机制", "detail": "借鉴峰会分组共创形式，每季度由一线门店提交真实难题，现场拆解出可复制的标准解法。", "horizon": "第 3 个月", "owner": "培训线"}, {"tier": "拍板", "tag": "重大投入 · 须先算账", "title": "新设跨学科联合门诊或重资产设备采购", "detail": "涉及场地改造、医生梯队和客群结构变化，必须先做单店小范围试点测算，不直接全网铺开。", "horizon": "立项评审", "owner": "经营决策层"}];
+const container = document.getElementById("actionList");
+
+function badgeClass(t) {
+  if (t === "印证") return "tag-ok";
+  if (t === "补强") return "tag-warm";
+  if (t === "新增") return "tag-navy";
+  return "tag-bad";
+}
+
+function renderActions(filter) {
+  const list = ACTIONS.filter(a => {
+    if (filter === "全部") return true;
+    if (filter === "新增") return a.tier === "新增" || a.tier === "拍板";
+    return a.tier === filter;
+  });
+  container.innerHTML = list.map(a => `
+    <article class="action-card">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <span class="tag ${badgeClass(a.tier)}">${a.tier} · ${a.tag}</span>
+        <span style="font-size:0.8125rem;color:var(--md-muted);">${a.horizon} ｜ ${a.owner}</span>
+      </div>
+      <h3>${a.title}</h3>
+      <p style="margin:0;font-size:0.9375rem;">${a.detail}</p>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll("[data-tier]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-tier]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderActions(btn.dataset.tier);
+  });
+});
+renderActions("全部");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上千门课程库重组与多维检索引擎 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.compare-box {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 18px 20px;
+  background: var(--md-paper);
+}
+.compare-box.good {
+  border-color: var(--md-navy);
+  background: var(--md-surface);
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.course-card {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+  background: var(--md-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.course-card:hover { border-color: var(--md-navy); }
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.course-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  color: var(--md-navy);
+}
+.course-id {
+  font-family: var(--md-mono);
+  font-size: 0.75rem;
+  color: var(--md-muted);
+  white-space: nowrap;
+}
+.course-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.course-summary { margin: 0; font-size: 0.9rem; color: var(--md-body); }
+.course-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--md-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--md-muted);
+}
+.detail-drawer {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: var(--md-radius-lg);
+  background: var(--md-navy);
+  color: #FFFFFF;
+}
+.detail-drawer[hidden] { display: none; }
+.detail-drawer p { color: #D7E2F2; margin: 8px 0; }
+.detail-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media screen and (max-width: 780px) {
+  .compare-grid, .course-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <span>第 01 / 12 项 · 复杂知识资源库治理</span>
+    </div>
+    <h1>上千门课程库重组与多维检索引擎</h1>
+    <p class="lead-box">解决「企业在线课程攒到上千门，一线反而不知道该学哪一门」的典型痛点：通过重定义学习单元、剥离互斥主分类与跨层适用标签、强制补全课程核心摘要，把散乱文件变成秒搜即用的选课台。</p>
+  </section>
+
+  
+  <section class="kpi-grid" aria-label="方法论核心成果">
+    <div class="kpi-card">
+      <div class="kpi-label">原型治理体量</div>
+      <div class="kpi-val">1,040+ 门</div>
+      <div class="kpi-sub">从混乱原包重切为清晰学习单元</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">分类主骨架</div>
+      <div class="kpi-val">5 大能力线</div>
+      <div class="kpi-sub">主分类互斥，层级跨度可多对多</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">单课必补字段</div>
+      <div class="kpi-val">内容 + 核心</div>
+      <div class="kpi-sub">不再只看晦涩标题盲选课程</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">本页示范课库</div>
+      <div class="kpi-val" id="statShown">18 门</div>
+      <div class="kpi-sub">完全虚构单元，支持下方实时联动检索</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>为什么上千门课越攒越难找？关键突破在这两步重切</h2>
+      <p>从「按后台文件夹硬堆」升级为「按学习者怎么选课重排」</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-box">
+        <span class="tag tag-bad">重构前 · 常见困局</span>
+        <h3 style="margin:10px 0 8px;color:var(--md-navy);">课程包与单节微课混算，选课全靠猜</h3>
+        <ul style="margin:0;padding-left:20px;">
+          <li>1 个大包里塞 40 节课，列表上只算 1 门，导致业务感知与统计数严重打架；</li>
+          <li>把「管自我」死锁在初级，中高级管理者检索时直接漏看；</li>
+          <li>只有课程标题，没有讲什么、解决什么痛点，选课还要先点开听 10 分钟。</li>
+        </ul>
+      </div>
+      <div class="compare-box good">
+        <span class="tag tag-ok">重构后 · 标杆方法</span>
+        <h3 style="margin:10px 0 8px;color:var(--md-navy);">先重定义学习单元，再做「互斥主类 + 跨层标签」</h3>
+        <ul style="margin:0;padding-left:20px;">
+          <li>拆分超大合集为独立可学的最小单元，每个单元可被精准定位与组合；</li>
+          <li>主分类负责「归属不重算」，适用层级（初/中/高）与岗位支持多对多筛选；</li>
+          <li>强制补全「内容概要 + 一句话核心」与来源标记，缺失信息明示待核而不靠标题瞎猜。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>动手体验：多维课程检索引擎（示范数据）</h2>
+      <p>支持能力线、适用层级、岗位与关键词四维联动筛选，点击任意卡片展开选课详情</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar" role="region" aria-label="能力线筛选">
+        <button type="button" class="btn-chip active" data-line="全部" aria-pressed="true">全部能力线</button>
+        <button type="button" class="btn-chip" data-line="专业力" aria-pressed="false">专业力</button>
+        <button type="button" class="btn-chip" data-line="运营力" aria-pressed="false">运营力</button>
+        <button type="button" class="btn-chip" data-line="领导力" aria-pressed="false">领导力</button>
+        <button type="button" class="btn-chip" data-line="通用力" aria-pressed="false">通用力</button>
+        <button type="button" class="btn-chip" data-line="合规力" aria-pressed="false">合规力</button>
+      </div>
+      <div class="toolbar">
+        <label for="kwInput" class="skip-link">搜索课程关键词</label>
+        <input id="kwInput" class="search-input" type="search" placeholder="输入关键词，例如：眼轴、复盘、异议、带教、交接…">
+        <label for="levelSelect" class="skip-link">按适用层级筛选</label>
+        <select id="levelSelect" class="select-input">
+          <option value="全部">全部适用层级</option>
+          <option value="初级">初级适用</option>
+          <option value="中级">中级适用</option>
+          <option value="高级">高级适用</option>
+        </select>
+        <label for="roleSelect" class="skip-link">按适用岗位筛选</label>
+        <select id="roleSelect" class="select-input">
+          <option value="全部">全部岗位</option>
+          <option value="视光师">视光师</option>
+          <option value="训练师">训练师</option>
+          <option value="验配师">验配师</option>
+          <option value="医助">医助</option>
+          <option value="顾问">顾问</option>
+          <option value="门店管理者">门店管理者</option>
+          <option value="区域负责人">区域负责人</option>
+          <option value="全员">全员</option>
+        </select>
+        <button type="button" id="resetBtn" class="btn btn-ghost">重置筛选</button>
+      </div>
+
+      <div id="resultInfo" style="margin-bottom:14px;font-size:0.875rem;color:var(--md-muted);"></div>
+      <div id="courseGrid" class="course-grid"></div>
+
+      <div id="detailDrawer" class="detail-drawer" hidden tabindex="-1" aria-live="polite">
+        <div class="detail-head">
+          <h3 id="dTitle" style="margin:0;"></h3>
+          <button type="button" id="closeDrawer" class="btn btn-ghost">关闭详情</button>
+        </div>
+        <p id="dMeta" style="font-size:0.875rem;color:#FFB27A;"></p>
+        <p id="dSummary"></p>
+        <p><strong>核心带走的一点：</strong><span id="dCore"></span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页为公开演示脱敏版本，涉及的门店名称、课程条目、人物角色与经营数据均为模拟示例，仅用于呈现结构设计与交互方法。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="../index.html">← 返回 12 强总展厅</a><a class="pager-link" href="02-clinical-study-notes.html">下一项：结构化课程学习笔记范式 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const COURSES = [{"id": "U-001", "title": "青少年屈光建档与眼轴趋势判读", "line": "专业力", "sub": "近视防控", "levels": ["初级", "中级"], "role": "视光师", "mins": 28, "unit": "独立微课", "summary": "学会把屈光度数、眼轴增速和角膜曲率放进同一张趋势卡，避免单看视力表误判。", "core": "眼轴年增速阈值判读与家长解释口径"}, {"id": "U-002", "title": "角膜接触镜配适评估七步核查", "line": "专业力", "sub": "角膜接触镜", "levels": ["中级", "高级"], "role": "视光师", "mins": 42, "unit": "拆解单元", "summary": "从荧光染色图定位偏心、过紧与过松三类典型配适，给出可复核的调整顺序。", "core": "静态与动态配适边界判定"}, {"id": "U-003", "title": "双眼视融像异常的快速筛查路径", "line": "专业力", "sub": "双眼视训练", "levels": ["中级", "高级"], "role": "训练师", "mins": 35, "unit": "独立微课", "summary": "把 12 项视功能检查收束为 4 项首筛与 3 项确诊，压缩首诊时间并减少漏判。", "core": "首筛四项指标联动解读"}, {"id": "U-004", "title": "干眼眼表检查顺序为什么必须无创在前", "line": "专业力", "sub": "眼表诊疗", "levels": ["初级", "中级"], "role": "医助", "mins": 22, "unit": "独立微课", "summary": "拆解侵入式检查干扰泪膜稳定性的底层原因，固定标准检查动作先后顺序。", "core": "无创优先与泪河高度复核"}, {"id": "U-005", "title": "成人渐进镜片需求访谈与通道选型", "line": "专业力", "sub": "成人视光", "levels": ["中级", "高级"], "role": "验配师", "mins": 38, "unit": "拆解单元", "summary": "按办公屏幕距离、驾驶习惯与阅读姿态三问定通道，降低初戴眩晕与返工率。", "core": "三场景用眼距离换算表"}, {"id": "U-006", "title": "裂隙灯基础操作与常见伪影识别", "line": "专业力", "sub": "检查与验光", "levels": ["初级"], "role": "医助", "mins": 30, "unit": "独立微课", "summary": "零基础掌握直接照明与弥散光切换，识别泪液反光与睫毛遮挡造成的拍摄干扰。", "core": "五种标准光束切换口诀"}, {"id": "U-007", "title": "首诊接待三分钟建立信任的话术骨架", "line": "运营力", "sub": "接诊链路", "levels": ["初级", "中级"], "role": "顾问", "mins": 24, "unit": "独立微课", "summary": "用先共情诉求、再讲清检查路线、最后预告时长的三段式开场，替代生硬推销。", "core": "去推销感的专业首诊开场"}, {"id": "U-008", "title": "老客复查到期前 7 天分层邀约策略", "line": "运营力", "sub": "客户管理", "levels": ["初级", "中级", "高级"], "role": "顾问", "mins": 26, "unit": "独立微课", "summary": "把到期复查按度数变化风险分成高/中/常三档，不同档位匹配不同提醒节奏。", "core": "风险分级替代群发模板"}, {"id": "U-009", "title": "异议转化：家长觉得镜片贵时如何拆账", "line": "运营力", "sub": "产品驱动力", "levels": ["中级"], "role": "顾问", "mins": 31, "unit": "拆解单元", "summary": "把一次性价格换算为全年复查、度数控制和换片保障三笔账，用证据回应顾虑。", "core": "价值拆账三步法"}, {"id": "U-010", "title": "社区义诊筛查后的 48 小时回访闭环", "line": "运营力", "sub": "营销获客", "levels": ["初级", "中级"], "role": "市场专员", "mins": 29, "unit": "独立微课", "summary": "解决义诊留资后转化断层，建立报告解读邀约与到店承接的标准交接单。", "core": "筛查异常项直连到店动作"}, {"id": "U-011", "title": "新任店长的角色转身：从销冠到团队教练", "line": "领导力", "sub": "管自我", "levels": ["初级", "中级", "高级"], "role": "门店管理者", "mins": 40, "unit": "体系核心", "summary": "管自我面向全层级管理者常修，重点纠偏「凡事自己上」带来的团队依赖症。", "core": "精力分配红线与复盘习惯"}, {"id": "U-012", "title": "门店周例会 30 分钟结构化复盘法", "line": "领导力", "sub": "管团队", "levels": ["中级", "高级"], "role": "门店管理者", "mins": 34, "unit": "体系核心", "summary": "砍掉念流水账，固定「结果对焦 → 挑亮点做法 → 盯 2 个卡点 → 落实责任人」。", "core": "532 会议时间分配结构"}, {"id": "U-013", "title": "新员工入职 90 天带教节奏与考核节点", "line": "领导力", "sub": "育人才", "levels": ["中级", "高级"], "role": "门店管理者", "mins": 36, "unit": "拆解单元", "summary": "将 90 天拆为适应、独当一面、稳定产出三阶段，每阶段配套可抽检的现场实操项。", "core": "带教证据留痕与双周面谈"}, {"id": "U-014", "title": "目标拆解：把月度业绩变成每日岗位动作", "line": "领导力", "sub": "管业务", "levels": ["中级", "高级"], "role": "门店管理者", "mins": 45, "unit": "体系核心", "summary": "用「到诊量 × 转化率 × 客单价」倒推各岗每日最低有效动作，避免月底突击。", "core": "量率价拆解与周中纠偏"}, {"id": "U-015", "title": "AI 工具辅助整理临床学习笔记实战", "line": "通用力", "sub": "AI 办公提效", "levels": ["初级", "中级", "高级"], "role": "全员", "mins": 25, "unit": "独立微课", "summary": "把录音转写与课件要点清洗为可检索学习单，明确核查专业术语的三道关卡。", "core": "转写纠偏与来源回核"}, {"id": "U-016", "title": "跨岗位交接单怎么写才能不漏关键医嘱", "line": "通用力", "sub": "协同效率", "levels": ["初级", "中级"], "role": "全员", "mins": 19, "unit": "独立微课", "summary": "用 4 个必填格统一初检、医生与验配交接信息，减少客户反复回答同一问题。", "core": "一页纸交接四要素"}, {"id": "U-017", "title": "医疗服务质量底线与客诉黄金 1 小时", "line": "合规力", "sub": "质量安全", "levels": ["初级", "中级", "高级"], "role": "全员", "mins": 33, "unit": "必修底座", "summary": "明确客诉分级响应时限与升级通道，先安抚情绪与核查客观记录，再给处置方案。", "core": "客诉响应分级与留证规范"}, {"id": "U-018", "title": "多门店区域巡店的 6 项现场必看清单", "line": "领导力", "sub": "多店经营", "levels": ["高级"], "role": "区域负责人", "mins": 48, "unit": "体系核心", "summary": "跳出只看报表的盲区，通过现场听一通接诊、查三份病历快速摸准门店真实状态。", "core": "巡店六看与回访跟盯表"}];
+let activeLine = "全部";
+const grid = document.getElementById("courseGrid");
+const kwInput = document.getElementById("kwInput");
+const levelSelect = document.getElementById("levelSelect");
+const roleSelect = document.getElementById("roleSelect");
+const resultInfo = document.getElementById("resultInfo");
+const statShown = document.getElementById("statShown");
+const drawer = document.getElementById("detailDrawer");
+
+function renderCourses() {
+  const kw = kwInput.value.trim().toLowerCase();
+  const lv = levelSelect.value;
+  const role = roleSelect.value;
+  const list = COURSES.filter(c => {
+    if (activeLine !== "全部" && c.line !== activeLine) return false;
+    if (lv !== "全部" && !c.levels.includes(lv)) return false;
+    if (role !== "全部" && c.role !== role) return false;
+    if (kw) {
+      const blob = (c.title + " " + c.sub + " " + c.summary + " " + c.core + " " + c.role).toLowerCase();
+      if (!blob.includes(kw)) return false;
+    }
+    return true;
+  });
+  statShown.textContent = list.length + " 门";
+  resultInfo.textContent = "当前命中 " + list.length + " / " + COURSES.length + " 个示范学习单元（主分类互斥，适用层级支持跨层复用）";
+  if (!list.length) {
+    grid.innerHTML = '<div class="panel-muted" style="grid-column:1/-1;text-align:center;">当前组合暂无匹配课程，请放宽层级或清空关键词重试。</div>';
+    return;
+  }
+  grid.innerHTML = list.map(c => `
+    <article class="course-card">
+      <div class="course-top">
+        <h3 class="course-title">${c.title}</h3>
+        <span class="course-id">${c.id}</span>
+      </div>
+      <div class="course-tags">
+        <span class="tag tag-navy">${c.line} · ${c.sub}</span>
+        <span class="tag tag-warm">${c.levels.join(" / ")}</span>
+        <span class="tag tag-ok">${c.role}</span>
+      </div>
+      <p class="course-summary">${c.summary}</p>
+      <div class="course-foot">
+        <span>${c.unit} · 约 ${c.mins} 分钟</span>
+        <button type="button" class="btn-chip" style="min-height:36px;padding:0 12px;" data-open="${c.id}">查看核心要点</button>
+      </div>
+    </article>
+  `).join("");
+  grid.querySelectorAll("[data-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = COURSES.find(x => x.id === btn.dataset.open);
+      if (!item) return;
+      document.getElementById("dTitle").textContent = item.id + " ｜ " + item.title;
+      document.getElementById("dMeta").textContent = item.line + " / " + item.sub + " · 适用层级：" + item.levels.join("、") + " · 目标岗位：" + item.role + " · 预计学习 " + item.mins + " 分钟";
+      document.getElementById("dSummary").textContent = item.summary;
+      document.getElementById("dCore").textContent = item.core;
+      drawer.hidden = false;
+      drawer.focus();
+    });
+  });
+}
+
+document.querySelectorAll("[data-line]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeLine = btn.dataset.line;
+    document.querySelectorAll("[data-line]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderCourses();
+  });
+});
+kwInput.addEventListener("input", renderCourses);
+levelSelect.addEventListener("change", renderCourses);
+roleSelect.addEventListener("change", renderCourses);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  activeLine = "全部";
+  kwInput.value = "";
+  levelSelect.value = "全部";
+  roleSelect.value = "全部";
+  document.querySelectorAll("[data-line]").forEach(b => {
+    const on = b.dataset.line === "全部";
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  drawer.hidden = true;
+  renderCourses();
+});
+document.getElementById("closeDrawer").addEventListener("click", () => { drawer.hidden = true; });
+renderCourses();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双脑协同工程底座与知识库工作台 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.loop-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.loop-tab {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  cursor: pointer;
+  min-height: 44px;
+}
+.loop-tab.active { background: var(--md-navy); border-color: var(--md-navy); color: #FFFFFF; }
+.loop-tab.active small { color: #FFB27A; }
+.layer-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  margin-bottom: 10px;
+}
+.layer-row.passed { border-color: var(--md-ok); background: var(--md-ok-bg); }
+@media screen and (max-width: 860px) {
+  .loop-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layer-row { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <span>第 12 / 12 项 · 多 AI 协同治理与五层验收体系</span>
+    </div>
+    <h1>双脑协同工程底座与知识库工作台</h1>
+    <p class="lead-box">让不同特长的 AI 像成熟工程团队一样协作：主控脑做规划定标与独立回源审查，执行脑做受控精细施工，叠加「单一写入者、跨软件记忆保鲜、五层验收不代签」机制，把 AI 协作从抽盲盒变成稳定工程。</p>
+  </section>
+
+  
+  <section class="section" style="margin-top:0;">
+    <div class="section-head">
+      <h2>互动架构沙盘：多模型双脑协同四步闭环</h2>
+      <p>点击四个阶段，查看「规划把关 → 受控施工 → 独立核验 → 沉淀复用」如何防撞车、防幻觉</p>
+    </div>
+
+    <div class="panel">
+      <div class="loop-tabs" id="loopTabs" role="tablist" aria-label="双脑闭环四阶段"></div>
+      <div id="loopCard" class="panel-muted" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>工程防吹牛门禁：五层验收模拟器（严禁互相代签）</h2>
+      <p>试着勾选你已经完成的验收层级，系统会自动给出当前「唯一诚实的结论表述」</p>
+    </div>
+
+    <div class="panel">
+      <div id="layersBox"></div>
+      <div class="navy-band" style="margin-top:16px;">
+        <div style="font-size:0.875rem;color:#CBD7EA;">按五层验收纪律，当前项目唯一允许对外宣称的状态：</div>
+        <h3 id="honestClaim" style="margin:8px 0 6px;color:#FFB27A;font-size:1.25rem;"></h3>
+        <p id="honestWarn" style="margin:0;font-size:0.9rem;"></p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页抽象提炼多 AI 协同工程方法论与验收门禁，隐去所有本地目录路径、配置文件、私有账号与内部业务数据。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="11-industrial-course-delivery.html">← 上一项：工业化课程交付体系与互动演练台</a><a class="pager-link" href="../index.html">回到 12 强总展厅 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const LOOP = [{"step": "阶段 1 · 规划与定标（主控脑）", "owner": "Google Antigravity", "desc": "先回源核对事实、确认给谁用与保护范围、列出清晰任务书与验收清单，不让模糊口头指令直接进入施工。", "guard": "发现方向不划算或会返工时，先独立提反对意见，绝不盲从开工。"}, {"step": "阶段 2 · 受控精细施工（执行脑）", "owner": "Codex CLI（限定目录）", "desc": "在明确锁定的单一写入目录内完成复杂代码构建、批量数据核账或高精度表格生成，运行期主控脑暂停写同目录，杜绝双写冲突。", "guard": "严守「同一任务同一文件同时段单一写入者」铁律，改动前后自动校验保护文件指纹。"}, {"step": "阶段 3 · 独立回源审查（主控脑）", "owner": "Google Antigravity", "desc": "执行脑交卷后绝不直接照单转发——由主控脑逐条回原始文件核查数字、静态自检、敏感词扫描和三屏浏览器真实渲染。", "guard": "以客观事实与源证据裁决分歧，不靠模型名头或表面总结放行。"}, {"step": "阶段 4 · 讲人话交付与知识沉淀", "owner": "人机共决", "desc": "面向经营者先给结论、影响与明确建议，把技术细节写进回执留底；经本人认可的长期经验才按规范写入共享第二大脑知识库与云端恢复链。", "guard": "未获明确要求不乱写知识库，严格保护历史原件与本人手改。"}];
+const LAYERS = [{"lv": 1, "name": "程序跑通", "desc": "脚本执行退出码为 0，没有报错崩溃。", "warn": "只代表代码没崩，绝不代表数字算对或画面没乱！"}, {"lv": 2, "name": "实际呈现合格", "desc": "桌面、平板、手机三屏真实打开，无溢出、无断图、交互逐个点通。", "warn": "只代表页面好看能点，绝不代表业务口径和老板想要的一致！"}, {"lv": 3, "name": "经营者本人认可", "desc": "交付对象亲自核阅并明确确认定版、口径与表达达标。", "warn": "只代表内部定稿，绝不代表发到一线大家真会用！"}, {"lv": 4, "name": "一线真实使用", "desc": "门店/学员在真实工作场景中打开、跟练、照着执行并留下使用痕迹。", "warn": "只代表用了起来，绝不代表已经带来经营结果提升！"}, {"lv": 5, "name": "业务效果验证", "desc": "经过对照周期回看真实转化、效率或业绩变化，形成闭环复盘。", "warn": "唯有五层分开记录、互不代签，AI 协作才真正靠谱落地。"}];
+let curLoop = 0;
+const passedLayers = new Set([1, 2]);
+
+function renderLoop() {
+  document.getElementById("loopTabs").innerHTML = LOOP.map((it, i) => `
+    <button type="button" class="loop-tab ${i === curLoop ? "active" : ""}" aria-pressed="${i === curLoop ? "true" : "false"}" data-l="${i}">
+      <small style="display:block;font-weight:700;color:${i === curLoop ? "#FFB27A" : "var(--md-accent-text)"};">${it.owner}</small>
+      <strong style="display:block;margin-top:4px;font-size:0.9375rem;">${it.step}</strong>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-l]").forEach(b => {
+    b.addEventListener("click", () => { curLoop = Number(b.dataset.l); renderLoop(); });
+  });
+  const cur = LOOP[curLoop];
+  document.getElementById("loopCard").innerHTML = `
+    <h3 style="margin:0 0 8px;color:var(--md-navy);">${cur.step} ｜ 负责方：${cur.owner}</h3>
+    <p style="margin:0 0 12px;">${cur.desc}</p>
+    <div style="padding:12px 14px;background:var(--md-warm);border-radius:var(--md-radius);font-size:0.9rem;color:var(--md-navy);">
+      <strong>关键工程护栏：</strong>${cur.guard}
+    </div>
+  `;
+}
+
+function renderLayers() {
+  document.getElementById("layersBox").innerHTML = LAYERS.map(ly => {
+    const on = passedLayers.has(ly.lv);
+    return `
+      <div class="layer-row ${on ? "passed" : ""}">
+        <span class="tag ${on ? "tag-ok" : "tag-navy"}">第 ${ly.lv} 层</span>
+        <div>
+          <strong style="color:var(--md-navy);">${ly.name}</strong>
+          <div style="font-size:0.875rem;color:var(--md-body);margin-top:2px;">${ly.desc}</div>
+        </div>
+        <button type="button" class="btn-chip ${on ? "active" : ""}" data-lv="${ly.lv}">${on ? "✓ 已实测通过" : "标记为已验证"}</button>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll("[data-lv]").forEach(b => {
+    b.addEventListener("click", () => {
+      const lv = Number(b.dataset.lv);
+      if (passedLayers.has(lv)) passedLayers.delete(lv);
+      else passedLayers.add(lv);
+      renderLayers();
+    });
+  });
+
+  let maxContig = 0;
+  for (let i = 1; i <= 5; i++) {
+    if (passedLayers.has(i)) maxContig = i;
+    else break;
+  }
+  const claimEl = document.getElementById("honestClaim");
+  const warnEl = document.getElementById("honestWarn");
+  if (maxContig === 0) {
+    claimEl.textContent = "尚未完成第 1 层基础运行验证，禁止宣称任何成果已完成。";
+    warnEl.textContent = "请先从第 1 层程序跑通起逐层留证，不能跳过前序实测。";
+  } else if (maxContig < 5) {
+    const cur = LAYERS[maxContig - 1];
+    const nxt = LAYERS[maxContig];
+    claimEl.textContent = `已扎实通过至第 ${maxContig} 层「${cur.name}」｜待进入第 ${maxContig + 1} 层「${nxt.name}」`;
+    warnEl.textContent = cur.warn;
+  } else {
+    claimEl.textContent = "✓ 全部 5 层闭环已逐一实测留证，可正式归档为成熟标杆资产。";
+    warnEl.textContent = "所有层级均有独立证据支撑，未发生以摘要代实测、以跑通代业务生效的越权代签。";
+  }
+}
+
+renderLoop();
+renderLayers();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>眼球探索互动实验室（纯矢量脱敏版） · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.lab-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 20px; align-items: start; }
+.lab-layout > * { min-width: 0; }
+.svg-stage {
+  background: #F8FAFD;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 16px;
+}
+.eye-part { cursor: pointer; transition: opacity 0.18s ease; }
+.eye-part:hover { opacity: 0.85; }
+.slider-row { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.slider-row input[type="range"] { width: 100%; accent-color: var(--md-navy); height: 32px; cursor: pointer; }
+.part-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.quiz-box {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+  background: var(--md-paper);
+}
+.opt-btn {
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  min-height: 44px;
+  cursor: pointer;
+}
+.opt-btn:hover { background: var(--md-surface); border-color: var(--md-navy); }
+.opt-btn.right { background: var(--md-ok-bg); border-color: var(--md-ok); color: var(--md-ok); font-weight: 700; }
+.opt-btn.wrong { background: var(--md-bad-bg); border-color: var(--md-bad); color: var(--md-bad); font-weight: 700; }
+@media screen and (max-width: 900px) {
+  .lab-layout { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <span>第 05 / 12 项 · 专业讲义转单页互动实验</span>
+    </div>
+    <h1>眼球探索互动实验室（纯矢量脱敏版）</h1>
+    <p class="lead-box">把抽象枯燥的眼球解剖与光学成像讲义，做成打开就能动手调眼轴、看光线焦点变化、做完马上出反馈的离线互动实验室。本公开版已移除原内部课件截图，全部重绘为轻量化矢量交互图形。</p>
+  </section>
+
+  
+  <section class="section" style="margin-top:0;">
+    <div class="section-head">
+      <h2>互动实验一：点击眼球结构 + 拖动滑块看「光线焦点」动态偏移</h2>
+      <p>100% 纯矢量自制解剖示意，零外部课件图片，直观秒懂近视 / 正视 / 远视</p>
+    </div>
+
+    <div class="lab-layout">
+      <div class="svg-stage">
+        <div class="part-chips" id="partChips" role="group" aria-label="选择眼球解剖结构"></div>
+        <svg id="eyeSvg" viewBox="0 0 640 320" width="100%" role="img" aria-label="眼球光学成像交互示意图">
+          <rect x="0" y="0" width="640" height="320" fill="#FFFFFF" rx="8"/>
+          <!-- 入射平行光线 -->
+          <line x1="20" y1="115" x2="178" y2="115" stroke="#D86018" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="20" y1="160" x2="170" y2="160" stroke="#D86018" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <line x1="20" y1="205" x2="178" y2="205" stroke="#D86018" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="24" y="96" font-size="13" fill="#9B430E" font-weight="700">平行入射光线</text>
+
+          <!-- 眼球外轮廓（随眼轴滑块动态拉伸） -->
+          <ellipse id="svgSclera" cx="345" cy="160" rx="145" ry="118" fill="#F4F6FA" stroke="#0B1F40" stroke-width="3"/>
+          <!-- 玻璃体腔 -->
+          <ellipse id="svgVitreous" class="eye-part" data-part="vitreous" cx="350" cy="160" rx="126" ry="102" fill="#EBF1FA" stroke="none"/>
+          <!-- 视网膜内壁弧 -->
+          <path id="svgRetina" class="eye-part" data-part="retina" d="M 390 66 A 126 102 0 0 1 390 254" fill="none" stroke="#D86018" stroke-width="8" stroke-linecap="round"/>
+          <!-- 黄斑中心凹 -->
+          <circle id="svgMacula" class="eye-part" data-part="macula" cx="476" cy="160" r="10" fill="#9B430E" stroke="#FFFFFF" stroke-width="2"/>
+          <!-- 视神经出口 -->
+          <path id="svgNerve" d="M 484 184 L 560 200 L 555 224 L 478 206 Z" fill="#D5DBE5" stroke="#0B1F40" stroke-width="2"/>
+          <text id="svgNerveText" x="506" y="244" font-size="12" fill="#526177">视神经</text>
+
+          <!-- 角膜前穹顶 -->
+          <path id="svgCornea" class="eye-part" data-part="cornea" d="M 210 92 Q 148 160 210 228" fill="#DCE9FA" fill-opacity="0.7" stroke="#0B1F40" stroke-width="4"/>
+          <!-- 虹膜上下瓣 -->
+          <path class="eye-part" data-part="iris" d="M 222 88 L 222 132" stroke="#16325C" stroke-width="10" stroke-linecap="round"/>
+          <path class="eye-part" data-part="iris" d="M 222 188 L 222 232" stroke="#16325C" stroke-width="10" stroke-linecap="round"/>
+          <!-- 晶状体 -->
+          <ellipse id="svgLens" class="eye-part" data-part="lens" cx="254" cy="160" rx="18" ry="48" fill="#FFFFFF" stroke="#0B1F40" stroke-width="3"/>
+
+          <!-- 折射后光线与动态焦点 -->
+          <line id="rayTop" x1="178" y1="115" x2="476" y2="160" stroke="#D86018" stroke-width="2.5"/>
+          <line id="rayMid" x1="170" y1="160" x2="476" y2="160" stroke="#D86018" stroke-width="2"/>
+          <line id="rayBot" x1="178" y1="205" x2="476" y2="160" stroke="#D86018" stroke-width="2.5"/>
+          <circle id="focusDot" cx="476" cy="160" r="7" fill="#D86018" stroke="#FFFFFF" stroke-width="2"/>
+          <text id="focusLabel" x="348" y="106" font-size="13" fill="#0B1F40" font-weight="700">焦点落于视网膜上</text>
+
+          <!-- 固定标注 -->
+          <text x="148" y="256" font-size="12" fill="#0B1F40">角膜</text>
+          <text x="208" y="256" font-size="12" fill="#0B1F40">虹膜</text>
+          <text x="240" y="226" font-size="12" fill="#0B1F40">晶状体</text>
+          <text x="320" y="246" font-size="12" fill="#526177">玻璃体</text>
+          <text id="svgRetinaLabel" x="454" y="64" font-size="12" fill="#9B430E" font-weight="700">视网膜 / 黄斑</text>
+        </svg>
+
+        <div class="slider-row">
+          <label for="axialRange"><strong>眼轴长度调节：</strong><span id="axialVal">24.0 mm（正视标准）</span></label>
+          <input id="axialRange" type="range" min="21.5" max="27.0" step="0.5" value="24.0">
+        </div>
+        <div class="slider-row">
+          <label for="powerRange"><strong>角膜 / 晶状体屈光力：</strong><span id="powerVal">标准（0.0 D 偏移）</span></label>
+          <input id="powerRange" type="range" min="-2.5" max="2.5" step="0.5" value="0">
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <span id="stateBadge" class="tag tag-ok">当前状态：正视（成像清晰）</span>
+          <button type="button" id="resetEye" class="btn-chip" style="min-height:36px;">还原正视标准</button>
+        </div>
+      </div>
+
+      <aside class="panel" aria-live="polite">
+        <span class="tag tag-navy">结构详解卡</span>
+        <h3 id="partName" style="margin:10px 0 8px;color:var(--md-navy);"></h3>
+        <p id="partRole" style="margin:0 0 12px;"></p>
+        <div style="padding:12px 14px;background:var(--md-warm);border-radius:var(--md-radius);font-size:0.9rem;color:var(--md-navy);">
+          <strong>一线沟通提示：</strong><span id="partTip"></span>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--md-line);font-size:0.875rem;color:var(--md-muted);">
+          <strong style="color:var(--md-navy);">为什么光这样走？</strong>
+          <p id="opticalExplain" style="margin:6px 0 0;"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>互动实验二：5 题随堂情境闯关（错题即时解析 + 自由重做）</h2>
+      <p id="quizScore">已完成 0 / 5 题 · 正确 0 题</p>
+    </div>
+    <div class="quiz-box">
+      <div id="quizArea"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="nextQ" class="btn">下一题 →</button>
+        <button type="button" id="retryQuiz" class="btn btn-ghost">重新闯关</button>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页完全基于通用眼视光基础原理自制矢量图形与 5 道教学题，不含任何内部课件原图、机构品牌或患者数据。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="04-partner-store-review.html">← 上一项：伙伴门店经营阶段复盘系统</a><a class="pager-link" href="06-daily-store-tracker.html">下一项：门店每日精准跟盯与派单总览 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const PARTS = {"cornea": {"name": "角膜（前窗透镜）", "role": "约占眼球总屈光力的 2/3，是最先折射光线的透明穹顶。", "tip": "角膜曲率越陡，光线折得越厉害；接触镜与屈光检查最常看这里。"}, "iris": {"name": "虹膜与瞳孔（智能光圈）", "role": "像相机光圈一样随明暗自动收缩或放大，控制进光量。", "tip": "暗环境瞳孔放大，如果镜片光学区偏小，夜间就容易出现眩光。"}, "lens": {"name": "晶状体（自动变焦镜）", "role": "靠睫状肌调节厚度，看近变凸、看远变薄，实现清晰对焦。", "tip": "长时间近距离盯屏幕会让调节持续紧张，引发视疲劳或调节滞后。"}, "vitreous": {"name": "玻璃体（透明支撑腔）", "role": "占眼球大部分容积的透明凝胶，维持眼球形态并让光线顺利穿过。", "tip": "随着年龄或高度近视眼轴拉长，可能出现生理性飞蚊或后脱离，需按需检查眼底。"}, "retina": {"name": "视网膜（感光底片）", "role": "把聚焦到达的光信号转换成神经电信号，再经视神经传给大脑。", "tip": "焦点正好落在视网膜上是正视，落在前面是近视，落在后面是远视。"}, "macula": {"name": "黄斑中心凹（高清主传感区）", "role": "视网膜上视觉最敏锐的中心区域，负责看清文字细节与色彩。", "tip": "高度近视眼轴过度拉长会牵拉眼底后极部，因此防控核心不只是度数，更要盯眼轴。"}};
+const QUIZ = [{"q": "当平行光线进入放松状态的眼球，焦点恰好落在「视网膜之前」时，对应哪种屈光状态？", "opts": ["正视（清晰成像）", "近视（看远模糊）", "远视（看近吃力）"], "ans": 1, "exp": "眼轴偏长或角膜/晶状体屈光力偏强时，焦点提前落在视网膜前方，属于近视。"}, {"q": "眼球总屈光力中，贡献占比最大（约 2/3）的结构是哪一个？", "opts": ["角膜", "玻璃体", "黄斑中心凹"], "ans": 0, "exp": "空气与角膜折射率差最大，因此角膜承担了约三分之二的光线折射任务。"}, {"q": "看手机、读绘本等近距离用眼时，眼球主要依靠哪个结构变凸来增加屈光力？", "opts": ["巩膜", "晶状体", "视神经"], "ans": 1, "exp": "睫状肌收缩带动悬韧带放松，晶状体依靠自身弹性变凸，从而把近处光线拉回到视网膜上。"}, {"q": "在青少年视力随访中，为什么专业人员格外重视监测「眼轴长度」而不仅仅看视力表？", "opts": ["眼轴增长会直接反映眼球结构拉长与眼底牵拉风险", "眼轴每天都会剧烈变短", "视力表完全不能用"], "ans": 0, "exp": "眼轴是客观的解剖长度指标；即使戴镜矫正视力到 1.0，眼轴过快增长仍意味着潜在眼底风险上升。"}, {"q": "如果把眼球比作一台单反相机，下面哪一组对应最贴切？", "opts": ["角膜 = 内存卡，视网膜 = 镜头", "瞳孔 = 光圈，晶状体 = 变焦镜组，视网膜 = 感光传感器", "玻璃体 = 快门按钮，黄斑 = 电池"], "ans": 1, "exp": "这个日常比喻能帮零基础家长与孩子 10 秒建立正确空间概念。"}];
+
+const partOrder = ["cornea", "iris", "lens", "vitreous", "retina", "macula"];
+const chipsEl = document.getElementById("partChips");
+
+function selectPart(key) {
+  const p = PARTS[key];
+  if (!p) return;
+  document.getElementById("partName").textContent = p.name;
+  document.getElementById("partRole").textContent = p.role;
+  document.getElementById("partTip").textContent = p.tip;
+  chipsEl.querySelectorAll("button").forEach(b => {
+    const on = b.dataset.part === key;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+chipsEl.innerHTML = partOrder.map(k => `<button type="button" class="btn-chip" style="min-height:38px;padding:0 12px;" data-part="${k}" aria-pressed="false">${PARTS[k].name.split("（")[0]}</button>`).join("");
+chipsEl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => selectPart(b.dataset.part)));
+document.querySelectorAll(".eye-part").forEach(el => el.addEventListener("click", () => selectPart(el.dataset.part)));
+
+const axialRange = document.getElementById("axialRange");
+const powerRange = document.getElementById("powerRange");
+
+function updateOptics() {
+  const axial = parseFloat(axialRange.value);
+  const power = parseFloat(powerRange.value);
+  const rx = 145 + (axial - 24.0) * 10;
+  const cx = 345 + (axial - 24.0) * 5;
+  const retinaX = cx + rx - 14;
+  document.getElementById("svgSclera").setAttribute("rx", rx);
+  document.getElementById("svgSclera").setAttribute("cx", cx);
+  document.getElementById("svgVitreous").setAttribute("rx", rx - 18);
+  document.getElementById("svgVitreous").setAttribute("cx", cx + 4);
+  const arcStartX = retinaX - 86;
+  document.getElementById("svgRetina").setAttribute("d", `M ${arcStartX} 66 A ${rx-18} 102 0 0 1 ${arcStartX} 254`);
+  document.getElementById("svgMacula").setAttribute("cx", retinaX);
+  document.getElementById("svgNerve").setAttribute("d", `M ${retinaX+8} 184 L ${retinaX+76} 200 L ${retinaX+70} 224 L ${retinaX+2} 206 Z`);
+  document.getElementById("svgNerveText").setAttribute("x", retinaX + 26);
+  document.getElementById("svgRetinaLabel").setAttribute("x", retinaX - 24);
+
+  const lensRx = 18 + power * 2.5;
+  document.getElementById("svgLens").setAttribute("rx", Math.max(11, Math.min(26, lensRx)));
+
+  const focusX = 476 - power * 18;
+  ["rayTop", "rayMid", "rayBot"].forEach(id => {
+    document.getElementById(id).setAttribute("x2", focusX);
+    document.getElementById(id).setAttribute("y2", 160);
+  });
+  document.getElementById("focusDot").setAttribute("cx", focusX);
+  document.getElementById("focusLabel").setAttribute("x", Math.max(270, Math.min(358, focusX - 122)));
+
+  document.getElementById("axialVal").textContent = axial.toFixed(1) + " mm" + (axial === 24 ? "（正视参考）" : (axial > 24 ? "（偏长）" : "（偏短）"));
+  document.getElementById("powerVal").textContent = (power === 0 ? "标准（0.0 D）" : (power > 0 ? "偏强（+" + power.toFixed(1) + " D）" : "偏弱（" + power.toFixed(1) + " D）"));
+
+  const diff = retinaX - focusX; // >0 means focus in front of retina (myopia)
+  const badge = document.getElementById("stateBadge");
+  const explain = document.getElementById("opticalExplain");
+  if (Math.abs(diff) <= 8) {
+    badge.className = "tag tag-ok";
+    badge.textContent = "当前状态：正视（焦点落在视网膜上，成像清晰）";
+    document.getElementById("focusLabel").textContent = "焦点正好落在视网膜上";
+    explain.textContent = "眼轴长度与屈光力匹配良好，平行光线精准汇聚于黄斑中心凹，看远清晰自然。";
+  } else if (diff > 8) {
+    badge.className = "tag tag-warn";
+    badge.textContent = "当前状态：近视倾向（焦点落在视网膜前方）";
+    document.getElementById("focusLabel").textContent = "焦点落在视网膜前方";
+    explain.textContent = "眼轴偏长或屈光力偏强，光线在到达视网膜前就提前聚焦并再次散开，看远模糊，需要凹透镜或离焦防控手段把焦点向后调整。";
+  } else {
+    badge.className = "tag tag-navy";
+    badge.textContent = "当前状态：远视倾向（焦点落在视网膜后方）";
+    document.getElementById("focusLabel").textContent = "焦点落在视网膜后方";
+    explain.textContent = "眼轴偏短或屈光力偏弱，光线到达视网膜时还没汇聚完成，需要晶状体额外调节或凸透镜补偿。";
+  }
+}
+
+axialRange.addEventListener("input", updateOptics);
+powerRange.addEventListener("input", updateOptics);
+document.getElementById("resetEye").addEventListener("click", () => {
+  axialRange.value = 24.0;
+  powerRange.value = 0;
+  updateOptics();
+});
+
+let qIdx = 0;
+let answered = {};
+const quizArea = document.getElementById("quizArea");
+const quizScore = document.getElementById("quizScore");
+
+function renderQuiz() {
+  const q = QUIZ[qIdx];
+  const chosen = answered[qIdx];
+  const doneCnt = Object.keys(answered).length;
+  const rightCnt = Object.entries(answered).filter(([i, v]) => QUIZ[i].ans === v).length;
+  quizScore.textContent = `已完成 ${doneCnt} / ${QUIZ.length} 题 · 正确 ${rightCnt} 题`;
+
+  quizArea.innerHTML = `
+    <p style="margin:0 0 8px;font-size:0.875rem;color:var(--md-muted);">第 ${qIdx + 1} / ${QUIZ.length} 题</p>
+    <h3 style="margin:0 0 14px;color:var(--md-navy);">${q.q}</h3>
+    <div>
+      ${q.opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (chosen !== undefined) {
+          if (idx === q.ans) cls += " right";
+          else if (idx === chosen) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${opt}</button>`;
+      }).join("")}
+    </div>
+    ${chosen !== undefined ? `<div style="margin-top:10px;padding:12px 14px;border-radius:var(--md-radius);background:${chosen === q.ans ? "var(--md-ok-bg)" : "var(--md-warm)"};color:var(--md-navy);"><strong>${chosen === q.ans ? "✓ 回答正确：" : "✕ 思路纠偏："}</strong>${q.exp}</div>` : ""}
+  `;
+  quizArea.querySelectorAll("[data-opt]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      answered[qIdx] = Number(btn.dataset.opt);
+      renderQuiz();
+    });
+  });
+}
+
+document.getElementById("nextQ").addEventListener("click", () => {
+  qIdx = (qIdx + 1) % QUIZ.length;
+  renderQuiz();
+});
+document.getElementById("retryQuiz").addEventListener("click", () => {
+  qIdx = 0;
+  answered = {};
+  renderQuiz();
+});
+
+selectPart("cornea");
+updateOptics();
+renderQuiz();
+
+</script>
+</body>
+</html>

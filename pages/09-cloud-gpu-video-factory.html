@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全云端显卡 + 专属声模 + 零真人课程视频工厂 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.pipe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.pipe-btn {
+  text-align: left;
+  padding: 14px 16px;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  cursor: pointer;
+  min-height: 44px;
+}
+.pipe-btn:hover { border-color: var(--md-navy); background: var(--md-surface); }
+.pipe-btn.active { background: var(--md-navy); border-color: var(--md-navy); color: #FFFFFF; }
+.pipe-btn.active .pipe-num { color: #FFB27A; }
+.pipe-num { font-family: var(--md-mono); font-size: 0.8125rem; font-weight: 700; color: var(--md-accent-text); }
+.pipe-stage-box {
+  border: 1px solid var(--md-navy);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+  background: var(--md-surface);
+}
+@media screen and (max-width: 820px) {
+  .pipe-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <span>第 09 / 12 项 · 端到端全云端多媒体工业化生产</span>
+    </div>
+    <h1>全云端显卡 + 专属声模 + 零真人课程视频工厂</h1>
+    <p class="lead-box">用普通轻薄本远程编排云端显卡、专属高阶声模精训、多音字校准与分场景口型超清修复，实现整套系列课程的自动化高清出片——零本机性能压力、零长期高价订阅锁定、零云端密钥暴露。</p>
+  </section>
+
+  
+  <section class="kpi-grid" aria-label="云端视频工厂核心亮点">
+    <div class="kpi-card">
+      <div class="kpi-label">本机硬件负担</div>
+      <div class="kpi-val">0 显卡依赖</div>
+      <div class="kpi-sub">普通办公轻薄本即可远程指挥 L4 跑片</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">外部商业订阅费</div>
+      <div class="kpi-val">0 元 / 月</div>
+      <div class="kpi-sub">摆脱高价数字人按分钟计费锁定</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">单门课多音字治理</div>
+      <div class="kpi-val">专词表 + 回听</div>
+      <div class="kpi-sub">专有名词错读在合成前直接拦截</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">安全与费用护栏</div>
+      <div class="kpi-val">零密钥 + 归零</div>
+      <div class="kpi-sub">独立看门狗防断卡，收工核验 0 实例</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>逐镜拆解：6 步全云端 AI 课程视频流水线</h2>
+      <p>点击任意环节查看工程做法与避坑护栏</p>
+    </div>
+
+    <div class="pipe-grid" id="pipeGrid" role="tablist" aria-label="流水线六步骤"></div>
+    <div class="pipe-stage-box" id="pipeDetail" aria-live="polite"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>产能与成本对比测算器（按课程节数估算）</h2>
+      <p>拖动滑块输入要录制的课程节数，对比「传统录棚 / 订阅工具 vs 自建全云端视频工厂」</p>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+        <label for="lessonCount"><strong>本次计划制作高清课程数量（每节按 15 分钟计）：</strong></label>
+        <strong id="lessonLabel" style="font-family:var(--md-mono);font-size:1.125rem;color:var(--md-navy);">8 节课（120 分钟）</strong>
+      </div>
+      <input id="lessonCount" type="range" min="1" max="30" step="1" value="8" style="width:100%;accent-color:var(--md-navy);height:32px;cursor:pointer;">
+
+      <div class="grid-3" style="margin-top:18px;" id="costCompare"></div>
+      <p style="margin:12px 0 0;font-size:0.8125rem;color:var(--md-muted);">注：以上为按公开云算力单价与常见行业制作周期做的示范区间估算，具体耗时受画面复杂度与审校轮次影响。</p>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页仅公开工程流水线架构、排坑原则与示范测算模型，绝不包含任何个人声模权重、原声素材、云端账号凭证或内部课件视频。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="08-ai-hardware-roi-calc.html">← 上一项：AI 硬件试点收益测算与客群结构模拟器</a><a class="pager-link" href="10-visual-asset-system.html">下一项：「静动双库」高一致性个人视觉资产体系 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const STAGES = [{"idx": "01", "name": "云显卡智能调度与断卡守护", "tool": "云端 L4 / T4 GPU + 独立看门狗", "detail": "开工先查算力余额，按优先级自动抢占云显卡；大素材走 16 MB 分块直传，全程挂载独立看门狗（5 分钟内核心跳保活），收工强制释放并核验活跃会话归零，杜绝忘关机空烧费用。", "pitfall": "绝不在云主机投放长期密钥，也不开私人云盘公开链接。"}, {"idx": "02", "name": "专属双轨声模提纯精训", "tool": "干声提纯 + 零样本与微调双评估", "detail": "将讲师本人自然口语与讲台讲解原声分别去噪提纯，形成「松弛口播轨」与「讲台铿锵轨」，并用同词 A/B 盲测选出自然度与稳定度最优版本，彻底摆脱生硬的机械电子音。", "pitfall": "业务课程与个人口播统一收口到经过盲测验证的主力音轨，避免来回混音。"}, {"idx": "03", "name": "专词多音字根治与逐页校准", "tool": "行业词典校对 + 逐句回听抽检", "detail": "针对专业领域高频多音字（如医学、视光与管理专词），在合成前先过专词注音替换表，生成后再做自动语音识别回写比对，把错读率压到接近零。", "pitfall": "不能只看文本对就跳过回听——必须对重点专词和数字读法做独立复核。"}, {"idx": "04", "name": "逐页课件与音轨极速合成", "tool": "高清页图渲染 + 音画自动对齐", "detail": "读取标准课件的逐页画面与备注讲稿，按每页音频真实时长自动计算转场与停顿，批量合成整门 8 课高清课程母片，本机零显卡负载，后台无人值守跑完。", "pitfall": "每页首尾预留 0.4 秒自然呼吸间隔，避免切页瞬间吞字。"}, {"idx": "05", "name": "分场景口型对齐与 1080p 超清", "tool": "LatentSync 口型 + 人脸友好超清", "detail": "针对不同画面按需分流：6–10 秒大屏口播走原图起拍 + 口型对齐 + 1080p 超清修复；长课 PPT 边栏画中画走轻量动态真人口型小窗，兼顾画质、真实感与算力成本。", "pitfall": "严守 100% 离线素材合规边界，云端临时产物下载校验后立即清理。"}, {"idx": "06", "name": "全自动质检与成本归零收官", "tool": "音画同步检查 + 自动释卡核验", "detail": "成片下载回本地后自动校验时长、分辨率、音量响度与黑帧，最后调用强制释放指令核实云端活跃实例为 0，做到「出片即收摊，一分冤枉钱不花」。", "pitfall": "把程序跑通、画面实看、讲师盲听三层验收分开记账。"}];
+let curStage = 0;
+
+function renderPipe() {
+  document.getElementById("pipeGrid").innerHTML = STAGES.map((s, i) => `
+    <button type="button" class="pipe-btn ${i === curStage ? "active" : ""}" aria-pressed="${i === curStage ? "true" : "false"}" data-s="${i}">
+      <div class="pipe-num">STEP ${s.idx}</div>
+      <div style="font-weight:700;margin-top:4px;">${s.name}</div>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-s]").forEach(b => {
+    b.addEventListener("click", () => { curStage = Number(b.dataset.s); renderPipe(); });
+  });
+  const st = STAGES[curStage];
+  document.getElementById("pipeDetail").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;color:var(--md-navy);">STEP ${st.idx} · ${st.name}</h3>
+      <span class="tag tag-navy">${st.tool}</span>
+    </div>
+    <p style="margin:0 0 12px;">${st.detail}</p>
+    <div style="padding:12px 14px;background:var(--md-warm);border-radius:var(--md-radius);font-size:0.9rem;color:var(--md-navy);">
+      <strong>实战避坑护栏：</strong>${st.pitfall}
+    </div>
+  `;
+}
+
+function renderCost() {
+  const n = Number(document.getElementById("lessonCount").value);
+  const mins = n * 15;
+  document.getElementById("lessonLabel").textContent = `${n} 节课（共 ${mins} 分钟）`;
+  const tradDays = Math.max(2, Math.ceil(n * 1.2));
+  const subCost = Math.round(mins * 18); // 约 18 元/分钟商业数字人渲染估算
+  const cloudCost = Math.round(n * 12);  // 按需租 L4 算力估算
+  const cloudHours = Math.max(1, (n * 0.45).toFixed(1));
+  document.getElementById("costCompare").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">传统真人棚拍 + 剪辑（估算）</div>
+      <div class="kpi-val">约 ${tradDays} 天</div>
+      <div class="kpi-sub">改 1 句错词常需补录重剪，排期受讲师档期强约束</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">商业数字人按分订阅（估算）</div>
+      <div class="kpi-val">约 ${subCost.toLocaleString()} 元</div>
+      <div class="kpi-sub">高频迭代讲稿反复扣积分，且受平台水印与音色限制</div>
+    </div>
+    <div class="kpi-card" style="background:var(--md-navy);color:#FFFFFF;border-color:var(--md-navy);">
+      <div class="kpi-label" style="color:#CBD7EA;">自建全云端视频工厂（估算）</div>
+      <div class="navy-num">约 ${cloudHours} 小时 · ${cloudCost} 元算力</div>
+      <div class="kpi-sub" style="color:#D5E0F0;">改词即重跑单页，专属声模自主可控，零月费订阅</div>
+    </div>
+  `;
+}
+
+document.getElementById("lessonCount").addEventListener("input", renderCost);
+renderPipe();
+renderCost();
+
+</script>
+</body>
+</html>

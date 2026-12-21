@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「静动双库」高一致性个人视觉资产体系 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.check-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.audit-item {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 14px 16px;
+  background: var(--md-paper);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.audit-item.checked { background: var(--md-ok-bg); border-color: var(--md-ok); }
+.audit-item input { width: 18px; height: 18px; margin-top: 3px; }
+@media screen and (max-width: 780px) {
+  .check-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill agy">Google Antigravity 标杆</span>
+      <span>第 10 / 12 项 · 人物视觉资产标准化工程</span>
+    </div>
+    <h1>「静动双库」高一致性个人视觉资产体系</h1>
+    <p class="lead-box">用工程化方法解决 AI 视觉产出「换张图就变脸」的痛点：通过静态 2K 母版库锁定五官穿搭、动态竖屏参考库锁定神态手势，并用七大质检铁律与双通道规范收口成可反复调用的个人视觉底座。</p>
+  </section>
+
+  
+  <section class="panel">
+    <div class="section-head" style="margin-top:0;">
+      <h2>双库互补架构蓝图（纯抽象工程示意，零真人肖像暴露）</h2>
+      <p>解决 AI 生图与生视频「每次抽卡像不同的人」的核心顽疾</p>
+    </div>
+    <svg viewBox="0 0 880 230" width="100%" role="img" aria-label="静动双库互补视觉资产架构图">
+      <rect x="0" y="0" width="880" height="230" fill="#F8FAFD" rx="8"/>
+      <!-- 静态库 -->
+      <rect x="24" y="28" width="248" height="174" rx="8" fill="#FFFFFF" stroke="#0B1F40" stroke-width="2"/>
+      <rect x="24" y="28" width="248" height="34" rx="8" fill="#0B1F40"/>
+      <text x="40" y="50" fill="#FFFFFF" font-size="14" font-weight="700">静态 2K 封库母版（16 套）</text>
+      <text x="40" y="88" fill="#0B1F40" font-size="13" font-weight="700">核心职责：定五官、定穿搭、定光影</text>
+      <text x="40" y="114" fill="#526177" font-size="12">• 40 张 2K 高清资产（3:4 全身 + 16:9 首帧）</text>
+      <text x="40" y="138" fill="#526177" font-size="12">• 历经多版迭代与三路并行质检封库</text>
+      <text x="40" y="162" fill="#526177" font-size="12">• 零修改原件，全部带 SHA 指纹建档</text>
+      <text x="40" y="186" fill="#9B430E" font-size="12" font-weight="700">→ 供给：封面海报 / 抽帧生图 / 口播首帧</text>
+
+      <!-- 动态库 -->
+      <rect x="316" y="28" width="248" height="174" rx="8" fill="#FFFFFF" stroke="#0B1F40" stroke-width="2"/>
+      <rect x="316" y="28" width="248" height="34" rx="8" fill="#16325C"/>
+      <text x="332" y="50" fill="#FFFFFF" font-size="14" font-weight="700">动态竖屏参考库（82 支）</text>
+      <text x="332" y="88" fill="#0B1F40" font-size="13" font-weight="700">核心职责：定动态、定神态、定手势</text>
+      <text x="332" y="114" fill="#526177" font-size="12">• 14 套四季穿搭（无声动态 + 开口口播）</text>
+      <text x="332" y="138" fill="#526177" font-size="12">• 统一 9:16 竖屏 24fps，零水印零字幕</text>
+      <text x="332" y="162" fill="#526177" font-size="12">• 配套总览索引图与机读台账</text>
+      <text x="332" y="186" fill="#9B430E" font-size="12" font-weight="700">→ 供给：3 秒零音轨视频参考 / 动作延展</text>
+
+      <!-- 箭头 -->
+      <line x1="272" y1="115" x2="310" y2="115" stroke="#D86018" stroke-width="2.5"/>
+      <polygon points="314,115 304,109 304,121" fill="#D86018"/>
+      <line x1="564" y1="115" x2="602" y2="115" stroke="#D86018" stroke-width="2.5"/>
+      <polygon points="606,115 596,109 596,121" fill="#D86018"/>
+
+      <!-- 统一出口 -->
+      <rect x="608" y="28" width="248" height="174" rx="8" fill="#FBF3EE" stroke="#D86018" stroke-width="2"/>
+      <text x="624" y="58" fill="#9B430E" font-size="14" font-weight="700">双通道工业化调用出口</text>
+      <text x="624" y="88" fill="#0B1F40" font-size="13" font-weight="700">1. 视频生成通道（R2V）</text>
+      <text x="624" y="110" fill="#526177" font-size="12">截取 3 秒零音轨片段作动态参考</text>
+      <text x="624" y="142" fill="#0B1F40" font-size="13" font-weight="700">2. 图像延展通道（I2I）</text>
+      <text x="624" y="164" fill="#526177" font-size="12">静态母版 + 动态抽帧双图锚定一致</text>
+      <text x="624" y="190" fill="#136F48" font-size="12" font-weight="700">✓ 告别反复抽卡，出片稳定可复制</text>
+    </svg>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>场景选型路由器：不同内容该调哪座库？</h2>
+      <p>点击业务场景查看推荐调用路径</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <button type="button" class="btn-chip active" data-sc="short" aria-pressed="true">竖屏口播短片</button>
+        <button type="button" class="btn-chip" data-sc="ppt" aria-pressed="false">课程 PPT 边栏讲师小窗</button>
+        <button type="button" class="btn-chip" data-sc="poster" aria-pressed="false">海报与系列封面</button>
+      </div>
+      <div id="scDetail" class="panel-muted"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>7 大视觉一致性封库质检清单（互动自测）</h2>
+      <p id="auditStat">已勾选 0 / 7 项准入条件</p>
+    </div>
+    <div id="auditGrid" class="check-grid"></div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>严格保护个人肖像隐私，本公开展示页仅呈现双库工程架构、场景选型逻辑与七大质检标准，绝不上传任何真人照片与参考视频文件。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="09-cloud-gpu-video-factory.html">← 上一项：全云端显卡 + 专属声模 + 零真人课程视频工厂</a><a class="pager-link" href="11-industrial-course-delivery.html">下一项：工业化课程交付体系与互动演练台 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const CHECKS = [{"name": "面部特征稳定性", "desc": "正侧脸比例、骨相结构、神态松弛度与肤质观感跨场景一致，不出现「换件衣服换张脸」。"}, {"name": "身材比例与头身比", "desc": "全身与半身镜头锁定统一比例基准，避免广角畸变或 AI 随机拉胖缩矮。"}, {"name": "发型与发缝固定", "desc": "统一发际线、偏分方向与光泽度，彻底消除同一套素材里左右发缝乱跳。"}, {"name": "穿搭体系化与无褶皱", "desc": "按四季与讲台/书房/商务休闲建立成套穿搭档案，衣物垂感干净利落、零怪异褶皱。"}, {"name": "光影与色调克制", "desc": "冷暖光源自然贴合背景环境，拒绝油腻塑料磨皮感与过度滤镜味。"}, {"name": "构图双画幅完备", "desc": "同时预备 3:4 棚拍全身母版与 16:9 横屏首帧 / 9:16 竖屏动态参考，按需直取不裁切变形。"}, {"name": "零水印零杂字净库", "desc": "入库资产强制通过人工抽检与清单指纹校验，杜绝角落残字、畸形手指与平台水印。"}];
+const SCENARIOS = {"short": {"title": "个人品牌 15–30 秒竖屏口播短片", "pick": "从动态视频库挑对应季节穿搭的 3 秒零音轨片段 + 静态首帧定脸 → 接入视频生成与 B 轨原声口型对齐 → 1080p 超清输出。", "why": "动态参考先锁死自然微表情与手势，静态母版锁死五官清晰度，告别呆板大头照。"}, "ppt": {"title": "长时长课程 PPT 边栏动态讲师小窗", "pick": "选书房/讲台沉稳色系静态母版 + 轻量动态口型画中画合成，固定置于课件右上或右下安全区。", "why": "学员看课有真人陪伴感，同时不遮挡课件正文、算力消耗极低。"}, "poster": {"title": "活动海报 / 课程封面 / 公众号头图", "pick": "直接调用封库 2K 静态母版中对应场景与穿搭，通过抽帧或参考图生图保持 100% 人物一致。", "why": "省去反复约摄影棚与修图周期，10 分钟即可输出统一品牌调性的系列视觉。"}};
+const ticked = new Set();
+
+function renderScenario(key) {
+  const s = SCENARIOS[key];
+  document.getElementById("scDetail").innerHTML = `
+    <h3 style="margin:0 0 8px;color:var(--md-navy);">${s.title}</h3>
+    <p style="margin:0 0 8px;"><strong>推荐调用链：</strong>${s.pick}</p>
+    <p style="margin:0;color:var(--md-muted);"><strong>为什么这样配：</strong>${s.why}</p>
+  `;
+}
+
+document.querySelectorAll("[data-sc]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-sc]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderScenario(btn.dataset.sc);
+  });
+});
+
+function renderAudit() {
+  document.getElementById("auditStat").textContent = ticked.size === CHECKS.length
+    ? "✓ 全部 7 项一致性铁律通过，可正式封库留档"
+    : `已核验 ${ticked.size} / ${CHECKS.length} 项准入条件`;
+  document.getElementById("auditGrid").innerHTML = CHECKS.map((c, i) => `
+    <label class="audit-item ${ticked.has(i) ? "checked" : ""}">
+      <input type="checkbox" data-ci="${i}" ${ticked.has(i) ? "checked" : ""}>
+      <div>
+        <strong style="color:var(--md-navy);">${i + 1}. ${c.name}</strong>
+        <p style="margin:4px 0 0;font-size:0.875rem;color:var(--md-body);">${c.desc}</p>
+      </div>
+    </label>
+  `).join("");
+  document.querySelectorAll("[data-ci]").forEach(el => {
+    el.addEventListener("change", () => {
+      const i = Number(el.dataset.ci);
+      if (el.checked) ticked.add(i); else ticked.delete(i);
+      renderAudit();
+    });
+  });
+}
+
+renderScenario("short");
+renderAudit();
+
+</script>
+</body>
+</html>

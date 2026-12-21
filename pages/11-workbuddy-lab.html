@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>WorkBuddy 课后升级演练台 · 从会做表到真省事</title>
+<style>
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00B7, U+00D7, U+2013-2014, U+2026, U+2190-2193, U+2197, U+25B6, U+25CF, U+2713, U+2717;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+@font-face {
+  font-family: 'Fira Code';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00B7, U+00D7, U+2013-2014, U+2026, U+2190-2193, U+2197, U+25B6, U+25CF, U+2713, U+2717;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+
+:root {
+  --navy: #0B1F40;
+  --navy-soft: #173361;
+  --accent: #D86018;
+  --accent-text: #9B430E;
+  --paper: #FFFFFF;
+  --surface: #F3F5F8;
+  --warm: #FBF3EE;
+  --line: #D5DBE5;
+  --muted: #526177;
+  --green: #146C43;
+  --green-bg: #EAF7F0;
+  --green-line: #A6DFC1;
+  --red: #B42318;
+  --red-bg: #FEF2F2;
+  --red-line: #F5B8B4;
+  --amber: #8A4B08;
+  --amber-bg: #FEF7E6;
+  --amber-line: #F0CF85;
+  --font: 'Fira Code', 'Microsoft YaHei', sans-serif;
+  --content: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--navy);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font-family: inherit; font-size: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* 顶部抬头 */
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 22px 24px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 22px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+.eyebrow-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); display: inline-block; }
+.site-title {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 2.6vw, 30px);
+  line-height: 1.3;
+  color: var(--navy);
+}
+.lead {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--warm);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+}
+.step-bridge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bridge-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.bridge-done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-line); }
+.bridge-now { background: var(--navy); color: #FFFFFF; }
+.bridge-later { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+
+.prog-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px;
+}
+.prog-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.prog-top strong { font-size: 14px; }
+.prog-num { font-size: 20px; font-weight: 700; color: var(--accent-text); }
+.prog-track { height: 10px; background: #DCE3EE; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.prog-fill { height: 100%; width: 0%; background: var(--navy); border-radius: 999px; transition: width 0.3s ease; }
+.prog-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.prog-hint { font-size: 13px; color: var(--muted); }
+
+/* 按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.btn-p { background: var(--navy); color: #FFFFFF; }
+.btn-p:hover { background: var(--navy-soft); }
+.btn-a { background: var(--accent-text); color: #FFFFFF; }
+.btn-a:hover { background: #7D350A; }
+.btn-s { background: var(--paper); color: var(--navy); border-color: var(--line); }
+.btn-s:hover { background: var(--surface); border-color: #B2BDCE; }
+.btn-g { min-height: 36px; padding: 4px 12px; font-size: 13px; background: transparent; color: var(--muted); border-color: var(--line); }
+.btn-g:hover { color: var(--navy); background: var(--paper); }
+.btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; }
+
+/* 4 站导航 */
+.nav-wrap {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.nav-tab {
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.nav-tab:hover { background: #E9EFF7; }
+.nav-tab.on { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.nav-tab-top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.nav-tab.on .nav-tab-top { color: #FBD3B6; }
+.nav-tab-name { font-size: 15px; font-weight: 700; }
+.nav-badge { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: rgba(11,31,64,0.08); }
+.nav-tab.on .nav-badge { background: rgba(255,255,255,0.16); color: #FFFFFF; }
+.nav-tab.done .nav-badge { background: var(--green-bg); color: var(--green); }
+.nav-tab.on.done .nav-badge { background: #22925E; color: #FFFFFF; }
+
+/* 主容器 */
+.main {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 24px 24px 44px;
+}
+.panel { display: none; }
+.panel.on { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--navy);
+}
+.sec-kick { font-size: 13px; font-weight: 700; color: var(--accent-text); }
+.sec-title { margin: 0; font-size: 24px; line-height: 1.3; }
+.sec-sub { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.card + .card { margin-top: 18px; }
+.card-title { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.card-desc { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.p-navy { background: #E9EEF6; color: var(--navy); border-color: #CBD5E5; }
+.p-or { background: var(--warm); color: var(--accent-text); border-color: #F0C7AE; }
+.p-gr { background: var(--green-bg); color: var(--green); border-color: var(--green-line); }
+.p-am { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-line); }
+.p-rd { background: var(--red-bg); color: var(--red); border-color: var(--red-line); }
+
+.fb {
+  padding: 13px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 15px;
+  margin-top: 14px;
+}
+.fb-t { font-weight: 700; margin-bottom: 3px; }
+.fb.ok { background: var(--green-bg); border-color: var(--green-line); color: #0F5132; }
+.fb.warn { background: var(--amber-bg); border-color: var(--amber-line); color: #6B3803; }
+.fb.err { background: var(--red-bg); border-color: var(--red-line); color: #8A1A11; }
+.fb.info { background: var(--warm); border-color: #F0C7AE; color: var(--navy); }
+
+/* 站 1：3 个宝藏开关 */
+.s1-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: start;
+}
+.sim-box {
+  position: sticky;
+  top: 18px;
+  background: var(--paper);
+  border: 1px solid #C5CFE0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(11, 31, 64, 0.06);
+}
+.sim-top {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.sim-dots { display: inline-flex; gap: 6px; align-items: center; }
+.sim-dots i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sim-inner { padding: 16px; }
+.sim-stage {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 12px;
+}
+.sim-stage svg, .demo-stage svg, .pit-svg svg { width: 100%; height: auto; display: block; }
+.sim-lamps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.lamp {
+  padding: 8px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.lamp.on { background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+.lamp.half { background: var(--amber-bg); border-color: var(--amber-line); color: var(--amber); }
+
+.sw-list { display: flex; flex-direction: column; gap: 14px; }
+.sw-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.sw-card.focus { border-color: var(--navy); box-shadow: 0 0 0 2px rgba(11,31,64,0.08); }
+.sw-card.done { border-color: var(--green-line); background: #F6FCF9; }
+.sw-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.sw-name { font-size: 16px; font-weight: 700; }
+.sw-path { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.sw-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip:hover { background: #E7EDF6; }
+.chip.on { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.chip.sel { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+
+/* 站 2：4 个神技互动演示台 */
+.skill-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.skill-tab {
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.skill-tab:hover { border-color: var(--navy); background: #F7FAFE; }
+.skill-tab.on { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.skill-tab .st-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--accent-text); font-weight: 700; }
+.skill-tab.on .st-top { color: #FFB27A; }
+.skill-tab .st-name { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.skill-tab .st-ok { font-size: 11px; color: var(--green); }
+.skill-tab.on .st-ok { color: #7FE3AE; }
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+.demo-stage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px;
+}
+.compare-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cmp-box {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.cmp-box.now { background: var(--green-bg); border-color: var(--green-line); }
+.cmp-box strong { display: block; font-size: 12px; margin-bottom: 3px; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+.out-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+.out-file {
+  padding: 10px 12px;
+  border: 1px solid var(--green-line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 13px;
+}
+.out-file b { display: block; color: var(--navy); }
+.out-file span { color: var(--muted); font-size: 12px; }
+
+.prompt-box {
+  background: #0F2344;
+  color: #F4F7FC;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  font-size: 12px;
+  color: #FBD3B6;
+}
+.prompt-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* 站 3：4 个高频坑轻松排雷 */
+.pit-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pit-tab {
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+.pit-tab:hover { background: var(--surface); }
+.pit-tab.on { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.pit-tab.ok { border-color: var(--green-line); background: var(--green-bg); color: var(--green); }
+.pit-tab.ok.on { background: var(--navy); color: #FFFFFF; }
+.pit-tab small { font-size: 11px; font-weight: 400; opacity: 0.85; }
+
+.pit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+}
+.pit-svg {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 12px;
+}
+.opt-col { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.opt-btn {
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.opt-btn:hover { background: #F5F8FC; border-color: var(--navy); }
+.opt-btn.ok { background: var(--green-bg); border-color: var(--green); color: #0F5132; font-weight: 700; }
+.opt-btn.err { background: var(--red-bg); border-color: var(--red); color: #8A1A11; }
+.opt-k {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #E8ECF3;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 站 4：带走 1 招马上用 + 2 步小连招 */
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.pick-card {
+  min-height: 82px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+.pick-card:hover { background: #E9EFF7; }
+.pick-card.on { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+.pick-card b { font-size: 15px; }
+.pick-card span { font-size: 12px; opacity: 0.85; }
+
+.tweak-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+.field-lbl { display: block; font-size: 14px; font-weight: 700; margin: 10px 0 5px; }
+.field-lbl:first-child { margin-top: 0; }
+.text-in {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #BDC7D8;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 15px;
+}
+
+.combo-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.combo-step {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.combo-step b { display: block; color: var(--navy); margin-bottom: 4px; }
+.combo-step span { font-size: 14px; color: var(--muted); }
+.combo-arrow { font-size: 22px; font-weight: 700; color: var(--accent); text-align: center; }
+
+.chk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  cursor: pointer;
+  min-height: 60px;
+}
+.chk-item.on { background: var(--green-bg); border-color: var(--green-line); }
+.chk-item input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--navy); flex-shrink: 0; }
+
+details.fold {
+  margin-top: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 18px;
+}
+details.fold summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.fold-body {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.fold-body ul { margin: 6px 0 0; padding-left: 20px; }
+.fold-body li { margin-bottom: 6px; }
+
+.foot-nav {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.site-footer {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.sig {
+  font-weight: 700;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+@media screen and (max-width: 920px) {
+  .header-in { grid-template-columns: 1fr; padding: 18px 16px; }
+  .nav-in { grid-template-columns: repeat(2, 1fr); padding: 8px 16px; }
+  .main { padding: 18px 16px 36px; }
+  .s1-grid, .demo-layout, .pit-layout, .tweak-grid { grid-template-columns: 1fr; }
+  .sim-box { position: static; }
+  .skill-tabs, .pit-tabs, .pick-grid { grid-template-columns: repeat(2, 1fr); }
+  .chk-grid { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 560px) {
+  .compare-strip, .out-cards, .combo-flow { grid-template-columns: 1fr; }
+  .combo-arrow { transform: rotate(90deg); }
+  .skill-tabs, .pit-tabs, .pick-grid { grid-template-columns: 1fr; }
+  .sim-lamps { grid-template-columns: 1fr; }
+  .site-footer { padding: 0 16px 28px; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+<div style="background:#0B1F40;color:#FFFFFF;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:'Fira Code','Microsoft YaHei',sans-serif;font-size:14px;"><span>Mickey · AI 实战标杆 MVP（第 11 项实景互动成品 · 公开脱敏版）</span><span style="display:flex;gap:12px;flex-wrap:wrap;"><a href="11-industrial-course-delivery.html" style="color:#FFB27A;text-decoration:none;font-weight:700;">← 返回第 11 项体系说明</a><a href="../index.html" style="color:#FFFFFF;text-decoration:none;">返回 12 强总展厅</a></span></div>
+
+<header class="site-header">
+  <div class="header-in">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>国内版 WorkBuddy (workbuddy.cn) · 课后自助升级指南</div>
+      <h1 class="site-title">从「会做表」到「真省事」· 4 招用顺 WorkBuddy</h1>
+      <p class="lead">课上你已经会发文字出待办表了。国内版 WorkBuddy 还有 4 个超顺手的新本事藏在设置里，不用懂代码、不用折腾复杂流程，花 10 分钟亲手点一遍，回到日常工作就能直接用起来。</p>
+      <div class="step-bridge" aria-label="学习阶梯">
+        <span class="bridge-tag bridge-done">✓ 第 0 课已会 · 贴文字做表</span>
+        <span aria-hidden="true">→</span>
+        <span class="bridge-tag bridge-now">★ 本页拔高半级 · 4 个职场顺手招</span>
+        <span aria-hidden="true">→</span>
+        <span class="bridge-tag bridge-later">以后再学 · 桌面操控与脚本</span>
+      </div>
+    </div>
+    <div class="prog-card" aria-label="学习进度">
+      <div class="prog-top">
+        <strong>升级进度</strong>
+        <span class="prog-num" id="progNum">0 / 4 站</span>
+      </div>
+      <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progBarWrap">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+      <div class="prog-foot">
+        <span class="prog-hint" id="progHint">从第 1 站开 3 个开关开始</span>
+        <button type="button" class="btn btn-g" id="resetBtn">重来</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap" aria-label="四站导航">
+  <div class="nav-in">
+    <button type="button" class="nav-tab on" data-s="1" aria-current="page">
+      <span class="nav-tab-top"><span>第 1 站</span><span class="nav-badge" id="bdg-1">待点亮</span></span>
+      <span class="nav-tab-name">开 3 个宝藏开关</span>
+    </button>
+    <button type="button" class="nav-tab" data-s="2">
+      <span class="nav-tab-top"><span>第 2 站</span><span class="nav-badge" id="bdg-2">待体验</span></span>
+      <span class="nav-tab-name">玩转 4 个职场神技</span>
+    </button>
+    <button type="button" class="nav-tab" data-s="3">
+      <span class="nav-tab-top"><span>第 3 站</span><span class="nav-badge" id="bdg-3">待排雷</span></span>
+      <span class="nav-tab-name">躲开 4 个小白坑</span>
+    </button>
+    <button type="button" class="nav-tab" data-s="4">
+      <span class="nav-tab-top"><span>第 4 站</span><span class="nav-badge" id="bdg-4">待带走</span></span>
+      <span class="nav-tab-name">带 1 招回日常工作用</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ==================== 第 1 站：开 3 个宝藏开关 ==================== -->
+  <section class="panel on" id="s-1" aria-labelledby="t-s1">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kick">第 1 站 · 为什么好多人装了只用到一小部分</div>
+        <h2 class="sec-title" id="t-s1">新本事默认关在「设置」里，先亲手点亮这 3 个</h2>
+        <p class="sec-sub">不用背设置菜单。点右边 3 组开关，看左边 WorkBuddy 画面怎么亮起来。装好后先点左下角头像核一下版本（Buddy One 要 5.9+，浏览器操控要 5.11+）。</p>
+      </div>
+      <span class="pill p-or" id="s1Pill">已点亮 0 / 3 个开关</span>
+    </div>
+
+    <div class="s1-grid">
+      <!-- 左：可视化仿真设置窗 -->
+      <div class="sim-box" aria-live="polite">
+        <div class="sim-top">
+          <span class="sim-dots" aria-hidden="true"><i style="background:#F06A6A"></i><i style="background:#F4BE50"></i><i style="background:#4AC06E"></i><span style="margin-left:6px">WorkBuddy 国内版 · 设置面板模拟</span></span>
+          <span class="pill p-or" style="padding:1px 8px;font-size:11px" id="simTag">默认状态</span>
+        </div>
+        <div class="sim-inner">
+          <div class="sim-stage" id="simSvg"></div>
+          <div class="fb info" id="simFb">
+            <div class="fb-t">💡 先点右边第 ① 组试试</div>
+            <div>很多人卡在浏览器操控用不了，其实就差一步。你先试着点点看。</div>
+          </div>
+          <div class="sim-lamps" aria-label="三个宝藏开关状态">
+            <div class="lamp" id="lamp1">① 浏览器操控 · 关</div>
+            <div class="lamp" id="lamp2">② 腾讯四抽屉 · 关</div>
+            <div class="lamp" id="lamp3">③ 省钱防休眠 · 关</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：3 组清爽大白话开关 -->
+      <div class="sw-list">
+        <div class="sw-card focus" id="card-sw1">
+          <div class="sw-head">
+            <span class="sw-name">① 浏览器操控 · 替你翻网页抄表</span>
+            <span class="pill p-navy" id="st-sw1">未开启</span>
+          </div>
+          <div class="sw-path">左下角头像 → 设置 → 智能体 → 浏览器操控 Beta</div>
+          <div class="sw-btns">
+            <button type="button" class="chip" id="b-br-ext">第 1 步 · 装浏览器扩展</button>
+            <button type="button" class="chip" id="b-br-on">第 2 步 · 开控制开关</button>
+          </div>
+        </div>
+
+        <div class="sw-card" id="card-sw2">
+          <div class="sw-head">
+            <span class="sw-name">② Buddy One · 一句话翻腾讯四件套</span>
+            <span class="pill p-navy" id="st-sw2">未开启</span>
+          </div>
+          <div class="sw-path">设置 → 个人主页关联账号，再开 设置 → 智能体 → 全应用检索</div>
+          <div class="sw-btns">
+            <button type="button" class="chip" id="b-bo-bind">第 1 步 · 关联四件套账号</button>
+            <button type="button" class="chip" id="b-bo-on">第 2 步 · 开全应用检索</button>
+          </div>
+        </div>
+
+        <div class="sw-card" id="card-sw3">
+          <div class="sw-head">
+            <span class="sw-name">③ 省钱 + 不断线保底开关</span>
+            <span class="pill p-navy" id="st-sw3">未开启</span>
+          </div>
+          <div class="sw-path">智能体 → 经济模式；通用 → 允许锁屏运行 + 防系统休眠</div>
+          <div class="sw-btns">
+            <button type="button" class="chip" id="b-eco">开「经济模式」省积分</button>
+            <button type="button" class="chip" id="b-awake">开「锁屏运行 + 防休眠」</button>
+          </div>
+        </div>
+
+        <div class="fb ok" id="s1AllDone" style="display:none;margin-top:0">
+          <div class="fb-t">✓ 三个最实用的开关都点亮了</div>
+          <div>接下来去第 2 站，亲眼点一下看看这 4 个新本事在工作里怎么替你省时间。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-nav">
+      <span class="prog-hint">小提示：5.12 灰度版把「连接器、技能、专家」合并叫「插件」，改在输入框「+」里找。</span>
+      <button type="button" class="btn btn-p" data-go="2">去第 2 站 · 玩转 4 个神技 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第 2 站：玩转 4 个职场神技 ==================== -->
+  <section class="panel" id="s-2" aria-labelledby="t-s2">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kick">第 2 站 · 比第 0 课多会这 4 招，日常办公立刻不一样</div>
+        <h2 class="sec-title" id="t-s2">点开 4 个职场神技，亲手按一下看它怎么替你干活</h2>
+        <p class="sec-sub">每招配一个可点击的小演示。把 4 个都动手试一遍，就知道哪件工作最适合马上交给它。</p>
+      </div>
+      <span class="pill p-or" id="s2Pill">已亲手试过 0 / 4 招</span>
+    </div>
+
+    <div class="skill-tabs" id="skillTabs" role="tablist" aria-label="四个职场神技"></div>
+
+    <div class="card" id="skillStage" aria-live="polite"></div>
+
+    <div class="foot-nav">
+      <button type="button" class="btn btn-s" data-go="1">← 回第 1 站</button>
+      <button type="button" class="btn btn-p" data-go="3">去第 3 站 · 躲开 4 个小白坑 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第 3 站：躲开 4 个小白坑 ==================== -->
+  <section class="panel" id="s-3" aria-labelledby="t-s3">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kick">第 3 站 · 提前避雷，用起来不慌</div>
+        <h2 class="sec-title" id="t-s3">4 个同事最常遇到的卡壳，帮他选出对的做法</h2>
+        <p class="sec-sub">都是真实踩出来的经验。选错不扣分，会告诉你真机上怎么回事，换一个再选就行。</p>
+      </div>
+      <span class="pill p-or" id="s3Pill">已排雷 0 / 4 个</span>
+    </div>
+
+    <div class="pit-tabs" id="pitTabs" role="tablist" aria-label="四个小白高频坑"></div>
+    <div class="card" id="pitStage" aria-live="polite"></div>
+
+    <div class="foot-nav">
+      <button type="button" class="btn btn-s" data-go="2">← 回第 2 站</button>
+      <button type="button" class="btn btn-p" data-go="4">去第 4 站 · 带 1 招回日常工作用 →</button>
+    </div>
+  </section>
+
+  <!-- ==================== 第 4 站：带 1 招回日常工作用 ==================== -->
+  <section class="panel" id="s-4" aria-labelledby="t-s4">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kick">第 4 站 · 挑 1 个顺手活，马上在自己电脑上跑通</div>
+        <h2 class="sec-title" id="t-s4">挑 1 招直接带走，顺手看懂 1 个「2 步小连招」</h2>
+        <p class="sec-sub">不用一次学全。挑一个你这周最想试的新玩法，改两个词复制粘贴到 WorkBuddy 就能开工。</p>
+      </div>
+      <span class="pill p-or" id="s4Pill">待完成真机准备</span>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">① 挑 1 个这周最想试的新招（点卡片切换，改一改就能复制）</h3>
+      <div class="pick-grid" id="pickGrid"></div>
+
+      <div class="tweak-grid">
+        <div id="tweakInputs"></div>
+        <div>
+          <div class="prompt-box" style="margin-top:0">
+            <div class="prompt-head">
+              <span id="pickTitle">即拿即用指令</span>
+              <button type="button" class="btn btn-a btn-sm" id="copyPickBtn" style="min-height:34px;padding:4px 12px;font-size:12px">一键复制指令</button>
+            </div>
+            <pre class="prompt-pre" id="pickPrompt"></pre>
+          </div>
+          <div id="pickTip" class="fb info"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">② 等单招用顺了，试一个「2 步小连招」</h3>
+      <p class="card-desc">把课上练的例会待办，和今天学的录音、定时推微信串起来，开完会就真收工了。</p>
+      <div class="combo-flow">
+        <div class="combo-step">
+          <span class="pill p-or" style="margin-bottom:6px">第 1 步 · 开完会</span>
+          <b>拖录音出四件套 → 扫一眼人名和日期</b>
+          <span>1 分钟人工把关，确认待办表里的负责人和截止时间没错。</span>
+        </div>
+        <div class="combo-arrow" aria-hidden="true">→</div>
+        <div class="combo-step">
+          <span class="pill p-gr" style="margin-bottom:6px">第 2 步 · 挂提醒</span>
+          <b>手动跑通一次 → 挂工作日早 9 点推微信</b>
+          <span>让它每天读这张待办表，把还没做完的事准点发到你微信。</span>
+        </div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-head">
+          <span>2 步小连招参考指令（挂定时前一定先手动跑通一次）</span>
+          <button type="button" class="btn btn-a btn-sm" id="copyComboBtn" style="min-height:34px;padding:4px 12px;font-size:12px">复制连招指令</button>
+        </div>
+        <pre class="prompt-pre" id="comboPre"></pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <h3 class="card-title">③ 回电脑实操前，4 件事打勾确认</h3>
+          <p class="card-desc" style="margin-bottom:0">全打满即完成本页升级演练，直接切去你的 WorkBuddy 动手。</p>
+        </div>
+        <span class="pill p-navy" id="chkPill">0 / 4 已确认</span>
+      </div>
+      <div class="chk-grid" id="chkGrid"></div>
+      <div class="fb ok" id="s4Done" style="display:none">
+        <div class="fb-t">🎉 升级演练完成，去试你的第一招吧</div>
+        <div>记住一条好习惯：每多放一点权限，隔一阵去「运行记录」和「消耗明细」看一眼它干了什么、花了多少，用得最踏实。</div>
+      </div>
+    </div>
+
+    <details class="fold">
+      <summary>以后用熟了再看（现在不用学 · 留个进阶台阶）</summary>
+      <div class="fold-body">
+        <ul>
+          <li><strong>电脑操控（5.11+）</strong> · 碰到没有网页版的老桌面软件（如本地财务软件、剪映、微信客户端），它可以靠看屏幕帮你点。但速度慢、会抢鼠标，而且看屏幕会走单独的视觉模型扣积分（对话底部不显示，要去「设置 → 套餐与积分 → 消耗明细」才看得到）。现阶段网页活一律走浏览器操控，不用碰它；以后真要用时，先把网银、支付宝、密码管理器加进「禁止操作的应用」。</li>
+          <li><strong>命令行 CodeBuddy Code</strong> · 给程序员或会写脚本的同事用的终端工具，能一行命令让其他 AI 派活给它，日常办公完全用不到。</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="foot-nav">
+      <button type="button" class="btn btn-s" data-go="3">← 回第 3 站</button>
+      <button type="button" class="btn btn-p" data-go="1">回到第 1 站复盘</button>
+    </div>
+  </section>
+
+  <!-- 出处与口径 -->
+  <details class="fold">
+    <summary>内容依据、版本口径与边界说明（点击展开）</summary>
+    <div class="fold-body">
+      <ul>
+        <li><strong>定位衔接</strong> · 本页承接《蜕变计划 L1 第 0 课 · 与 AI 共舞》之后使用，假定你已经会新建专用工作区并发文字生成文件，重点带你把国内版 WorkBuddy 最顺手的 4 个实用进阶能力用起来。</li>
+        <li><strong>内容来源</strong> · 全部功能路径、实测数字（如 1 分钟录音转写约 0.71 积分、定时任务 95 次运行成功 86 / 失败 9、智谱 0.08x 与 0.69x 倍率差 8 倍多等）及避坑提醒均来自 Leaf Yeah! (<code>@leaf_sanren</code>) 2026 年 12 月 1 日公开长文实测，对应 <strong>WorkBuddy 国内版（workbuddy.cn）5.11.3</strong>（5.12 灰度版将连接器、技能、专家合并为「插件」）。实际入口名称、模型列表与限时免费档位以你本机客户端为准。</li>
+        <li><strong>演练说明</strong> · 本页为纯离线互动教学沙盒，不联网、不连真实账号、不收集任何信息。第 3 站为基于原帖实测规则改编的职场演练小剧场；真机涉及对外发送、付款或修改原文件时请务必人工确认。</li>
+      </ul>
+    </div>
+  </details>
+</main>
+
+<footer class="site-footer">
+  <span>纯离线单文件互动课程 · 电脑与手机浏览器均可直接打开</span>
+  <span class="sig">公开互动示范版</span>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+
+  function copyText(text, cb) {
+    function fb() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function() { cb(true); }).catch(fb);
+    } else { fb(); }
+  }
+
+  function flashBtn(btn, ok) {
+    var old = btn.getAttribute('data-old') || btn.textContent;
+    btn.setAttribute('data-old', old);
+    btn.textContent = ok ? '已复制 ✓' : '请手动框选复制';
+    setTimeout(function() { btn.textContent = old; }, 1700);
+  }
+
+  /* ==================== 全局状态 ==================== */
+  var state = {
+    stage: 1,
+    s1: { brExt: false, brOn: false, boBind: false, boOn: false, eco: false, awake: false },
+    s2: { active: 0, tried: {}, subTab: 'wx', audioInspect: false },
+    s3: { active: 0, solved: {}, picked: {} },
+    s4: { activePick: 0, checks: [false, false, false, false] }
+  };
+
+  function s1Count() {
+    var s = state.s1, n = 0;
+    if (s.brExt && s.brOn) n++;
+    if (s.boBind && s.boOn) n++;
+    if (s.eco && s.awake) n++;
+    return n;
+  }
+  function s2Count() { return Object.keys(state.s2.tried).length; }
+  function s3Count() { return Object.keys(state.s3.solved).length; }
+  function s4Count() { return state.s4.checks.filter(Boolean).length; }
+
+  function updateProgress() {
+    var d = [s1Count() === 3, s2Count() === 4, s3Count() === 4, s4Count() === 4];
+    var total = d.filter(Boolean).length;
+    $('progNum').textContent = total + ' / 4 站';
+    $('progFill').style.width = (total * 25) + '%';
+    $('progBarWrap').setAttribute('aria-valuenow', String(total));
+    $('progHint').textContent = [
+      '从第 1 站开 3 个开关开始',
+      '已开好头，继续往下体验',
+      '过半了，再排几个坑就稳了',
+      '只差最后一站带走指令',
+      '4 站全通关，回电脑试第一招吧'
+    ][total];
+
+    var labels = [
+      d[0] ? '已点亮 ✓' : (s1Count() + '/3'),
+      d[1] ? '已体验 ✓' : (s2Count() + '/4'),
+      d[2] ? '已排雷 ✓' : (s3Count() + '/4'),
+      d[3] ? '已就绪 ✓' : (s4Count() + '/4')
+    ];
+    document.querySelectorAll('.nav-tab').forEach(function(tab, i) {
+      $('bdg-' + (i + 1)).textContent = labels[i];
+      tab.classList.toggle('done', d[i]);
+    });
+  }
+
+  function goStage(n) {
+    state.stage = n;
+    document.querySelectorAll('.panel').forEach(function(p) {
+      p.classList.toggle('on', p.id === 's-' + n);
+    });
+    document.querySelectorAll('.nav-tab').forEach(function(t) {
+      var cur = Number(t.getAttribute('data-s')) === n;
+      t.classList.toggle('on', cur);
+      if (cur) t.setAttribute('aria-current', 'page');
+      else t.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ==================== 第 1 站：3 个宝藏开关 ==================== */
+  var svgs1 = {
+    init: '<svg viewBox="0 0 500 215" role="img" aria-label="WorkBuddy 默认设置地图">' +
+      '<rect x="6" y="6" width="488" height="203" rx="10" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+      '<text x="24" y="34" font-size="14" font-weight="700" fill="#0B1F40">左下角头像 → 设置（这 3 项默认关着）</text>' +
+      '<rect x="24" y="52" width="140" height="132" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/>' +
+      '<text x="94" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1F40">① 浏览器操控</text>' +
+      '<text x="94" y="108" text-anchor="middle" font-size="11" fill="#526177">替你翻页抄表</text>' +
+      '<rect x="52" y="130" width="84" height="28" rx="14" fill="#DCE3EE"/><text x="94" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#526177">当前关闭</text>' +
+      '<rect x="180" y="52" width="140" height="132" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/>' +
+      '<text x="250" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1F40">② Buddy One</text>' +
+      '<text x="250" y="108" text-anchor="middle" font-size="11" fill="#526177">搜遍腾讯四件套</text>' +
+      '<rect x="208" y="130" width="84" height="28" rx="14" fill="#DCE3EE"/><text x="250" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#526177">当前关闭</text>' +
+      '<rect x="336" y="52" width="140" height="132" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/>' +
+      '<text x="406" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1F40">③ 省钱防休眠</text>' +
+      '<text x="406" y="108" text-anchor="middle" font-size="11" fill="#526177">省积分不断线</text>' +
+      '<rect x="364" y="130" width="84" height="28" rx="14" fill="#DCE3EE"/><text x="406" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#526177">当前关闭</text>' +
+    '</svg>',
+    brHalf: '<svg viewBox="0 0 500 215" role="img" aria-label="只装扩展漏了总开关">' +
+      '<rect x="6" y="6" width="488" height="203" rx="10" fill="#FEF7E6" stroke="#D86018" stroke-width="2"/>' +
+      '<text x="24" y="36" font-size="14" font-weight="700" fill="#8A4B08">⚠ 差最后一步！好多人就卡在这里</text>' +
+      '<rect x="24" y="54" width="196" height="86" rx="8" fill="#EAF7F0" stroke="#146C43"/>' +
+      '<text x="40" y="84" font-size="13" font-weight="700" fill="#146C43">✓ 第 1 步已装好</text>' +
+      '<text x="40" y="108" font-size="12" fill="#0B1F40">Chrome / Edge 扩展已装</text>' +
+      '<line x1="220" y1="97" x2="266" y2="97" stroke="#D86018" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '<rect x="266" y="54" width="210" height="86" rx="8" fill="#FFFFFF" stroke="#B42318" stroke-width="2"/>' +
+      '<text x="282" y="84" font-size="13" font-weight="700" fill="#B42318">✗ 第 2 步还关着</text>' +
+      '<text x="282" y="108" font-size="12" fill="#526177">让 WorkBuddy 控制浏览器 [关]</text>' +
+      '<text x="24" y="174" font-size="12" fill="#6B3803">商店打不开时，同页点「手动安装」，开开发者模式把文件夹拖进去就行。</text>' +
+    '</svg>',
+    brDone: '<svg viewBox="0 0 500 215" role="img" aria-label="Chrome 绿色 WorkBuddy 标签组已亮起">' +
+      '<rect x="6" y="6" width="488" height="203" rx="10" fill="#FFFFFF" stroke="#146C43" stroke-width="2"/>' +
+      '<rect x="6" y="6" width="488" height="34" rx="10" fill="#E8ECF3"/>' +
+      '<rect x="18" y="12" width="110" height="22" rx="6" fill="#146C43"/><text x="73" y="27" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">WorkBuddy 组</text>' +
+      '<rect x="136" y="12" width="106" height="22" rx="6" fill="#FFFFFF" stroke="#146C43"/><text x="189" y="27" text-anchor="middle" font-size="11" fill="#0B1F40">替你翻网页中</text>' +
+      '<rect x="256" y="12" width="110" height="22" rx="6" fill="#F3F5F8"/><text x="311" y="27" text-anchor="middle" font-size="11" fill="#526177">你自己的网页</text>' +
+      '<rect x="6" y="40" width="488" height="28" fill="#EAF7F0"/>' +
+      '<text x="20" y="58" font-size="12" font-weight="700" fill="#146C43">● 浏览器扩展已连接 · 它在自己那组干活，完全不抢你鼠标</text>' +
+      '<rect x="20" y="84" width="220" height="106" rx="8" fill="#F3F5F8" stroke="#D5DBE5"/>' +
+      '<text x="34" y="108" font-size="13" font-weight="700" fill="#0B1F40">像给它一把备用钥匙</text>' +
+      '<text x="34" y="132" font-size="12" fill="#526177">· 用你已登录的网页看后台</text>' +
+      '<text x="34" y="154" font-size="12" fill="#526177">· 客户端右侧直接实时投屏</text>' +
+      '<text x="34" y="176" font-size="12" fill="#526177">· 顶上有取消钮随时能叫停</text>' +
+      '<rect x="256" y="84" width="224" height="106" rx="8" fill="#FBF3EE" stroke="#F0C7AE"/>' +
+      '<text x="270" y="108" font-size="13" font-weight="700" fill="#9B430E">遇关键按钮会停下问你</text>' +
+      '<text x="270" y="132" font-size="12" fill="#0B1F40">· 滑块验证 / 验证码</text>' +
+      '<text x="270" y="154" font-size="12" fill="#0B1F40">· 付款 / 点提交发布</text>' +
+      '<text x="270" y="176" font-size="12" fill="#526177">跑腿它包了，拍板归你</text>' +
+    '</svg>',
+    bo: function(bind, on) {
+      var col = (bind && on) ? '#146C43' : (bind ? '#D86018' : '#CBD5E5');
+      var dash = (bind && on) ? '' : 'stroke-dasharray="5 4"';
+      return '<svg viewBox="0 0 500 215" role="img" aria-label="Buddy One 拉开腾讯四个抽屉">' +
+        '<rect x="6" y="6" width="488" height="203" rx="10" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<line x1="164" y1="100" x2="292" y2="38" stroke="' + col + '" stroke-width="2.5" ' + dash + '/>' +
+        '<line x1="164" y1="100" x2="292" y2="80" stroke="' + col + '" stroke-width="2.5" ' + dash + '/>' +
+        '<line x1="164" y1="100" x2="292" y2="122" stroke="' + col + '" stroke-width="2.5" ' + dash + '/>' +
+        '<line x1="164" y1="100" x2="292" y2="164" stroke="' + col + '" stroke-width="2.5" ' + dash + '/>' +
+        '<rect x="20" y="64" width="144" height="72" rx="10" fill="#0B1F40"/>' +
+        '<text x="92" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">WorkBuddy</text>' +
+        '<text x="92" y="116" text-anchor="middle" font-size="11" fill="#FFB27A">一句话同时搜四家</text>' +
+        '<g font-size="12" font-weight="700" fill="#0B1F40">' +
+          '<rect x="292" y="20" width="186" height="34" rx="7" fill="' + (bind ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + col + '"/><text x="306" y="42">腾讯会议 · 查上周定论</text>' +
+          '<rect x="292" y="62" width="186" height="34" rx="7" fill="' + (bind ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + col + '"/><text x="306" y="84">腾讯文档 · 找历史方案</text>' +
+          '<rect x="292" y="104" width="186" height="34" rx="7" fill="' + (bind ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + col + '"/><text x="306" y="126">ima 知识库 · 翻收藏干货</text>' +
+          '<rect x="292" y="146" width="186" height="34" rx="7" fill="' + (bind ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + col + '"/><text x="306" y="168">腾讯网盘 · 找归档文件</text>' +
+        '</g>' +
+        '<text x="20" y="196" font-size="11.5" font-weight="700" fill="#9B430E">提醒：关联后暂不能解绑 · 只能读不能写 · 积分四家通用</text>' +
+      '</svg>';
+    },
+    eco: function(eco, awake) {
+      return '<svg viewBox="0 0 500 215" role="img" aria-label="经济模式与防休眠开关">' +
+        '<rect x="6" y="6" width="488" height="203" rx="10" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<rect x="22" y="26" width="218" height="162" rx="10" fill="' + (eco ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + (eco ? '#146C43' : '#CBD5E5') + '" stroke-width="2"/>' +
+        '<text x="38" y="58" font-size="15" font-weight="700" fill="#0B1F40">经济模式 · ' + (eco ? '已开 ✓' : '关') + '</text>' +
+        '<text x="38" y="88" font-size="12" fill="#526177">设置 → 智能体</text>' +
+        '<text x="38" y="120" font-size="12.5" fill="#0B1F40">长对话自动压缩上下文，</text>' +
+        '<text x="38" y="144" font-size="12.5" fill="#0B1F40">越聊越久也不会猛烧积分。</text>' +
+        '<rect x="260" y="26" width="218" height="162" rx="10" fill="' + (awake ? '#EAF7F0' : '#F3F5F8') + '" stroke="' + (awake ? '#146C43' : '#CBD5E5') + '" stroke-width="2"/>' +
+        '<text x="276" y="58" font-size="15" font-weight="700" fill="#0B1F40">锁屏防休眠 · ' + (awake ? '已开 ✓' : '关') + '</text>' +
+        '<text x="276" y="88" font-size="12" fill="#526177">设置 → 通用</text>' +
+        '<text x="276" y="120" font-size="12.5" fill="#0B1F40">锁屏也能接着跑，外面发微信</text>' +
+        '<text x="276" y="144" font-size="12.5" fill="#0B1F40">派活或挂定时任务才不掉线。</text>' +
+      '</svg>';
+    }
+  };
+
+  function setSimFb(cls, title, body) {
+    var el = $('simFb');
+    el.className = 'fb ' + cls;
+    el.innerHTML = '<div class="fb-t">' + title + '</div><div>' + body + '</div>';
+  }
+  function focusSw(id) {
+    ['card-sw1', 'card-sw2', 'card-sw3'].forEach(function(k) {
+      $(k).classList.toggle('focus', k === id);
+    });
+  }
+
+  function renderS1() {
+    var s = state.s1;
+    var ok1 = s.brExt && s.brOn;
+    var ok2 = s.boBind && s.boOn;
+    var ok3 = s.eco && s.awake;
+    var n = s1Count();
+
+    $('s1Pill').textContent = '已点亮 ' + n + ' / 3 个开关';
+    $('s1Pill').className = 'pill ' + (n === 3 ? 'p-gr' : 'p-or');
+
+    $('card-sw1').classList.toggle('done', ok1);
+    $('st-sw1').textContent = ok1 ? '已连接 ✓' : (s.brExt ? '漏第 2 步 ⚠' : '未开启');
+    $('st-sw1').className = 'pill ' + (ok1 ? 'p-gr' : (s.brExt ? 'p-am' : 'p-navy'));
+    $('b-br-ext').className = 'chip' + (s.brExt ? ' on' : '');
+    $('b-br-on').className = 'chip' + (s.brOn ? ' on' : '');
+
+    $('card-sw2').classList.toggle('done', ok2);
+    $('st-sw2').textContent = ok2 ? '已联通 ✓' : (s.boBind ? '待开检索' : '未开启');
+    $('st-sw2').className = 'pill ' + (ok2 ? 'p-gr' : (s.boBind ? 'p-am' : 'p-navy'));
+    $('b-bo-bind').className = 'chip' + (s.boBind ? ' on' : '');
+    $('b-bo-on').className = 'chip' + (s.boOn ? ' on' : '');
+
+    $('card-sw3').classList.toggle('done', ok3);
+    $('st-sw3').textContent = ok3 ? '双项已开 ✓' : ((s.eco || s.awake) ? '已开 1 / 2' : '未开启');
+    $('st-sw3').className = 'pill ' + (ok3 ? 'p-gr' : ((s.eco || s.awake) ? 'p-am' : 'p-navy'));
+    $('b-eco').className = 'chip' + (s.eco ? ' on' : '');
+    $('b-awake').className = 'chip' + (s.awake ? ' on' : '');
+
+    $('lamp1').textContent = ok1 ? '① 浏览器操控 · 开 ✓' : (s.brExt ? '① 浏览器 · 缺总开关' : '① 浏览器操控 · 关');
+    $('lamp1').className = 'lamp' + (ok1 ? ' on' : (s.brExt ? ' half' : ''));
+    $('lamp2').textContent = ok2 ? '② 腾讯四抽屉 · 开 ✓' : (s.boBind ? '② 四抽屉 · 待开检索' : '② 腾讯四抽屉 · 关');
+    $('lamp2').className = 'lamp' + (ok2 ? ' on' : (s.boBind ? ' half' : ''));
+    $('lamp3').textContent = ok3 ? '③ 省钱防休眠 · 开 ✓' : ((s.eco || s.awake) ? '③ 省钱防休眠 · 半开' : '③ 省钱防休眠 · 关');
+    $('lamp3').className = 'lamp' + (ok3 ? ' on' : ((s.eco || s.awake) ? ' half' : ''));
+
+    $('s1AllDone').style.display = n === 3 ? 'block' : 'none';
+    updateProgress();
+  }
+
+  function bindS1() {
+    $('simSvg').innerHTML = svgs1.init;
+
+    $('b-br-ext').addEventListener('click', function() {
+      state.s1.brExt = true;
+      focusSw('card-sw1');
+      if (!state.s1.brOn) {
+        $('simTag').textContent = '差第 2 步';
+        $('simSvg').innerHTML = svgs1.brHalf;
+        setSimFb('warn', '⚠ 社区里好多人就卡在这一步', '装完扩展但没回来把控制开关打开，它是连不上浏览器的。现在点「第 2 步 · 开控制开关」。');
+      } else {
+        $('simTag').textContent = '浏览器已连接 ✓';
+        $('simSvg').innerHTML = svgs1.brDone;
+        setSimFb('ok', '✓ 浏览器操控已接通', 'Chrome 会多一组绿色 WorkBuddy 标签页，它在里面翻页抄表，完全不抢你鼠标。');
+      }
+      renderS1();
+    });
+
+    $('b-br-on').addEventListener('click', function() {
+      focusSw('card-sw1');
+      if (!state.s1.brExt) {
+        $('simTag').textContent = '先装扩展';
+        $('simSvg').innerHTML = svgs1.brHalf;
+        setSimFb('warn', '先点「第 1 步 · 装浏览器扩展」', '先给 Chrome、Edge 或 QQ 浏览器装上扩展，再回来拨开控制开关才算数。');
+        return;
+      }
+      state.s1.brOn = true;
+      $('simTag').textContent = '浏览器已连接 ✓';
+      $('simSvg').innerHTML = svgs1.brDone;
+      setSimFb('ok', '✓ 两步做齐，绿色标签组已就绪', '以后翻后台数据、抄评论榜单、填登记表都能交给它，遇验证码或提交按钮它会自动停下问你。');
+      renderS1();
+    });
+
+    $('b-bo-bind').addEventListener('click', function() {
+      state.s1.boBind = true;
+      focusSw('card-sw2');
+      $('simTag').textContent = state.s1.boOn ? '四抽屉已联通 ✓' : '待开全应用检索';
+      $('simSvg').innerHTML = svgs1.bo(true, state.s1.boOn);
+      if (state.s1.boOn) {
+        setSimFb('ok', '✓ 腾讯四件套已联通，积分四家通用', '一句话同时搜会议、文档、ima 和网盘。记住两条边界：关联后暂不能解绑；它只能读，不会乱改原文档。');
+      } else {
+        setSimFb('warn', '⚠ 关联前想好主号还是小号（暂不能解绑）', '账号绑完别忘了点「第 2 步 · 开全应用检索」，提问时它才会去这四家翻资料。');
+      }
+      renderS1();
+    });
+
+    $('b-bo-on').addEventListener('click', function() {
+      focusSw('card-sw2');
+      if (!state.s1.boBind) {
+        $('simTag').textContent = '先关联账号';
+        $('simSvg').innerHTML = svgs1.bo(false, false);
+        setSimFb('warn', '先完成第 1 步关联四件套账号', '先把腾讯会议、腾讯文档、ima 和网盘绑到同一身份上，开了检索才能翻得到。');
+        return;
+      }
+      state.s1.boOn = true;
+      $('simTag').textContent = '四抽屉已联通 ✓';
+      $('simSvg').innerHTML = svgs1.bo(true, true);
+      setSimFb('ok', '✓ 一句话就能拉开四个抽屉了', '以后找旧会议定论、旧方案和收藏干货不用挨个开软件翻，没找到也会老实说没找到。想往腾讯文档里写内容，以后再去连接器或插件单独开。');
+      renderS1();
+    });
+
+    $('b-eco').addEventListener('click', function() {
+      state.s1.eco = !state.s1.eco;
+      focusSw('card-sw3');
+      showEco();
+      renderS1();
+    });
+
+    $('b-awake').addEventListener('click', function() {
+      state.s1.awake = !state.s1.awake;
+      focusSw('card-sw3');
+      showEco();
+      renderS1();
+    });
+
+    function showEco() {
+      var ok = state.s1.eco && state.s1.awake;
+      $('simTag').textContent = ok ? '双保底已开 ✓' : '配置中';
+      $('simSvg').innerHTML = svgs1.eco(state.s1.eco, state.s1.awake);
+      if (ok) {
+        setSimFb('ok', '✓ 省积分和防休眠都配齐了', '长对话省积分，锁屏离开电脑时远程微信派活和定时任务也不会因为电脑睡着而中断。');
+      } else {
+        setSimFb('info', '把这两个保底开关都打开更省心', '一个管省积分，一个管电脑不睡着断线。');
+      }
+    }
+    renderS1();
+  }
+
+  /* ==================== 第 2 站：4 个职场神技动态微演示 ==================== */
+  var skills = [
+    {
+      num: '神技 ①',
+      name: '丢录音出四件套',
+      short: '最接第 0 课',
+      before: '课上你练的是手动贴一段文字做待办。回工作场景开完 30 分钟例会，没人给你打好逐字稿。',
+      after: '直接把会议录音拖进 WorkBuddy，一口气吐出逐字稿、一页纪要、Excel 待办表、待跟进问题四份文件。',
+      btnText: '▶ 模拟拖入 1 分钟例会录音',
+      costNote: '原帖实测：59.77 秒录音用免费模型 6 分钟出齐四份文件，共耗 0.71 积分（约 0.6 积分每分钟转写费）。',
+      prompt: '这是一段例会录音：<拖入或填文件路径>。帮我出四样东西：逐字稿、一页纪要、待办表（谁、做什么、截止时间，存成 Excel）、需要跟进的问题，放在同一个文件夹里。人名、日期、专有名词拿不准的标出来，不要替我猜。'
+    },
+    {
+      num: '神技 ②',
+      name: '一句话搜四抽屉',
+      short: 'Buddy One',
+      before: '上周会定了什么、旧方案存在哪、之前收藏的话术放哪了？要开四个软件挨个翻半天。',
+      after: '问 WorkBuddy 一句话，同时去腾讯会议、腾讯文档、ima、腾讯网盘翻，还标清每条出自哪里。',
+      btnText: '▶ 模拟搜「带教与选题规范」',
+      costNote: '原帖实测：免费模型 3 分钟 0 积分，在 ima 里精准翻出 6 条资料，没找到的会议和资料库老实写没找到，不瞎编。',
+      prompt: '帮我在关联的腾讯会议、腾讯文档、ima 知识库和 WorkBuddy 资料库里一起找找：和「<填主题词>」有关的资料，列一张表（标题、来自哪个产品、时间、一句话内容）。只读，不要改任何东西。'
+    },
+    {
+      num: '神技 ③',
+      name: '浏览器替你抄表',
+      short: '不抢你鼠标',
+      before: '要抄竞品榜单、翻几百条评论、把登录后的网页数据整理成 Excel，一条条复制手都要点酸。',
+      after: '它在你 Chrome 里另开一组绿色标签页自己翻页整理成表，你的鼠标照常回微信，遇验证或提交会停下问你。',
+      btnText: '▶ 看它怎么在绿色组替你抓表',
+      costNote: '原帖实测：去 B 站抓前 10 条高播视频整理出 CSV 表和 Markdown 报告，自动跳过广告卡、零误点关注；简单跑腿活记得切免费或低倍率模型。',
+      prompt: '用浏览器操控打开 <贴网址>，把页面上的 <需要的内容> 逐条整理成表格，存到我的工作区。全程只看不点，不要点赞、评论、关注；遇到需要登录、验证码或提交按钮就停下来告诉我。'
+    },
+    {
+      num: '神技 ④',
+      name: '微信派活 + 定时跑',
+      short: '出门也能遥控',
+      before: '人在外面或下班路上突然要看电脑里今天新增的报表，或者每周一都要手工重复整理同一张待办表。',
+      after: '绑好「微信助理」，外面发句微信电脑就干完回传；每周要重复的活先手动跑通，再挂定时准点推微信。',
+      btnText: '▶ 模拟在地铁上发一条微信派活',
+      costNote: '原帖 95 次定时任务实测：准点跑 53 次只败 2 次，但电脑睡着事后补跑 35 次败了 7 次！所以一定要开防休眠，且只挂手动跑通过的活。',
+      prompt: '帮我看一下电脑上 <文件夹名> 里今天新增了哪些文件，列个清单发回微信。只看不改。'
+    }
+  ];
+
+  function renderSkillVisual(idx, ran) {
+    if (idx === 0) {
+      if (!ran) {
+        return '<svg viewBox="0 0 480 155" role="img" aria-label="等待拖入会议录音">' +
+          '<rect x="6" y="6" width="468" height="143" rx="8" fill="#FFFFFF" stroke="#CBD5E5" stroke-dasharray="6 4"/>' +
+          '<text x="240" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F40">🎙️ 待处理：工作场景周例会录音.m4a（1 分钟）</text>' +
+          '<text x="240" y="96" text-anchor="middle" font-size="12.5" fill="#526177">支持腾讯会议记录、元宝 AI 录音笔、或直接拖进本地录音文件</text>' +
+          '<text x="240" y="122" text-anchor="middle" font-size="12" fill="#9B430E" font-weight="700">点下面按钮，看它一口气吐出哪 4 份文件</text>' +
+        '</svg>';
+      }
+      var insp = state.s2.audioInspect;
+      return '<div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:6px">✓ 四份文件已放进同一个文件夹（右侧可直接在线预览 Excel）</div>' +
+        '<div class="out-cards">' +
+          '<div class="out-file"><b>1. 逐字稿.md</b><span>' + (insp ? '🔍 标出「把 Buddy One 听成 buggywm（疑似误差）」' : '完整还原原话，未强猜说话人') + '</span></div>' +
+          '<div class="out-file"><b>2. 一页纪要.md</b><span>提炼议题和结论，发群前扫一眼</span></div>' +
+          '<div class="out-file"><b>3. 待办表.xlsx</b><span>' + (insp ? '🔍 没人认领写「未指定负责人」，日期标「假设」' : '列清谁、做什么、截止时间') + '</span></div>' +
+          '<div class="out-file"><b>4. 跟进问题.md</b><span>单独列出还没定论、下次要追的事</span></div>' +
+        '</div>' +
+        '<div class="fb ' + (insp ? 'ok' : 'warn') + '" style="margin-top:10px">' +
+          '<div class="fb-t">' + (insp ? '✓ 放大镜检查完成：发出去前自己花 1 分钟扫三样' : '🔎 点下面「用放大镜查错字」，看它怎么处理拿不准的地方') + '</div>' +
+          '<div>' + (insp ? '<strong>人名、日期、专有名词</strong>自己过一眼再发群，这是小白最容易体面避坑的一分钟。' : '它很诚实，听不准会标疑似误差、没定人会标未指定负责人，不会悄悄替你乱填。') + '</div>' +
+        '</div>';
+    }
+    if (idx === 1) {
+      if (!ran) {
+        return '<svg viewBox="0 0 480 155" role="img" aria-label="四个闭合抽屉等待检索">' +
+          '<rect x="6" y="6" width="468" height="143" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+          '<text x="240" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1F40">以前要挨个打开 4 个软件翻找</text>' +
+          '<g font-size="12" font-weight="700" fill="#526177">' +
+            '<rect x="20" y="52" width="102" height="76" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/><text x="71" y="95" text-anchor="middle">腾讯会议</text>' +
+            '<rect x="132" y="52" width="102" height="76" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/><text x="183" y="95" text-anchor="middle">腾讯文档</text>' +
+            '<rect x="244" y="52" width="102" height="76" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/><text x="295" y="95" text-anchor="middle">ima 知识库</text>' +
+            '<rect x="356" y="52" width="102" height="76" rx="8" fill="#F3F5F8" stroke="#CBD5E5"/><text x="407" y="95" text-anchor="middle">腾讯网盘</text>' +
+          '</g>' +
+        '</svg>';
+      }
+      return '<svg viewBox="0 0 480 170" role="img" aria-label="Buddy One 一次返回四家检索结果">' +
+        '<rect x="6" y="6" width="468" height="158" rx="8" fill="#FFFFFF" stroke="#146C43" stroke-width="2"/>' +
+        '<text x="20" y="30" font-size="13" font-weight="700" fill="#146C43">✓ 一次问话，四家来源标得清清楚楚（只读不改原件）</text>' +
+        '<rect x="20" y="42" width="214" height="52" rx="6" fill="#EAF7F0" stroke="#A6DFC1"/>' +
+        '<text x="32" y="64" font-size="12" font-weight="700" fill="#0B1F40">ima 知识库 · 命中 6 条</text>' +
+        '<text x="32" y="84" font-size="11" fill="#146C43">列明标题、存入时间、一句话摘要</text>' +
+        '<rect x="246" y="42" width="214" height="52" rx="6" fill="#F3F5F8" stroke="#CBD5E5"/>' +
+        '<text x="258" y="64" font-size="12" font-weight="700" fill="#0B1F40">腾讯文档 · 命中 1 份</text>' +
+        '<text x="258" y="84" font-size="11" fill="#526177">标注来源链接，只读不擅自改写</text>' +
+        '<rect x="20" y="102" width="440" height="48" rx="6" fill="#FBF3EE" stroke="#F0C7AE"/>' +
+        '<text x="32" y="124" font-size="12" font-weight="700" fill="#9B430E">腾讯会议 & 资料库 · 没找到会老实说没找到，不凑数瞎编</text>' +
+        '<text x="32" y="142" font-size="11" fill="#526177">前提：平时把常用资料存进这几家，它才翻得出来。</text>' +
+      '</svg>';
+    }
+    if (idx === 2) {
+      if (!ran) {
+        return '<svg viewBox="0 0 480 155" role="img" aria-label="浏览器操控待启动">' +
+          '<rect x="6" y="6" width="468" height="143" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+          '<text x="240" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F40">🌐 Chrome 浏览器已登录状态待命</text>' +
+          '<text x="240" y="96" text-anchor="middle" font-size="12.5" fill="#526177">适合需要登录才能看的后台、要一页页翻的评论榜单、重复填的表</text>' +
+          '<text x="240" y="122" text-anchor="middle" font-size="12" fill="#9B430E" font-weight="700">点下面按钮，看它怎么不抢你鼠标干完活</text>' +
+        '</svg>';
+      }
+      return '<svg viewBox="0 0 480 175" role="img" aria-label="浏览器操控双区互不干扰运行图">' +
+        '<rect x="6" y="6" width="234" height="163" rx="8" fill="#EAF7F0" stroke="#146C43" stroke-width="2"/>' +
+        '<rect x="16" y="16" width="110" height="22" rx="5" fill="#146C43"/><text x="71" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">WorkBuddy 绿组</text>' +
+        '<text x="16" y="60" font-size="12" font-weight="700" fill="#0B1F40">✓ 自己翻页抓前 10 条</text>' +
+        '<text x="16" y="84" font-size="11.5" fill="#0F5132">· 认出广告卡自动跳过</text>' +
+        '<text x="16" y="106" font-size="11.5" fill="#0F5132">· 绝不乱点关注和点赞</text>' +
+        '<text x="16" y="128" font-size="11.5" fill="#0F5132">· 导出表格存进工作区</text>' +
+        '<text x="16" y="152" font-size="11" font-weight="700" fill="#9B430E">遇验证码/提交自动停下问你</text>' +
+        '<rect x="250" y="6" width="224" height="163" rx="8" fill="#FFFFFF" stroke="#0B1F40" stroke-width="1.5"/>' +
+        '<text x="264" y="34" font-size="13" font-weight="700" fill="#0B1F40">你的日常屏幕（不受影响）</text>' +
+        '<text x="264" y="64" font-size="12" fill="#526177">· 鼠标依然归你自己用</text>' +
+        '<text x="264" y="90" font-size="12" fill="#526177">· 你可以切去回微信、写汇报</text>' +
+        '<text x="264" y="116" font-size="12" fill="#526177">· 想看进度瞄一眼客户端右侧</text>' +
+        '<rect x="264" y="132" width="194" height="26" rx="6" fill="#FBF3EE" stroke="#F0C7AE"/><text x="361" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#9B430E">顶栏随时点「取消」立刻叫停</text>' +
+      '</svg>';
+    }
+    // idx === 3 微信派活 + 定时
+    if (!ran) {
+      return '<svg viewBox="0 0 480 155" role="img" aria-label="微信遥控与定时任务待演示">' +
+        '<rect x="6" y="6" width="468" height="143" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<text x="240" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F40">📱 人在外面 · 电脑留在办公室或家里</text>' +
+        '<text x="240" y="92" text-anchor="middle" font-size="12.5" fill="#526177">设置 → 助理 → 微信助理扫码绑定一次，微信就成了电脑遥控器</text>' +
+        '<text x="240" y="120" text-anchor="middle" font-size="12" fill="#9B430E" font-weight="700">点下面按钮，看指令怎么飞回家里的电脑</text>' +
+      '</svg>';
+    }
+    if (state.s2.subTab === 'cron') {
+      return '<svg viewBox="0 0 480 175" role="img" aria-label="定时任务 95 次实测数据对比">' +
+        '<rect x="6" y="6" width="468" height="163" rx="8" fill="#FFFFFF" stroke="#0B1F40"/>' +
+        '<text x="20" y="30" font-size="13" font-weight="700" fill="#0B1F40">定时任务 95 次真实运行记录（成功 86 / 失败 9）</text>' +
+        '<text x="20" y="60" font-size="12" fill="#0B1F40">准点跑 53 次 · 只失败 2 次（稳！）</text>' +
+        '<rect x="20" y="68" width="420" height="18" rx="4" fill="#EAF7F0"/>' +
+        '<rect x="20" y="68" width="404" height="18" rx="4" fill="#146C43"/>' +
+        '<rect x="424" y="68" width="16" height="18" rx="2" fill="#B42318"/>' +
+        '<text x="20" y="114" font-size="12" font-weight="700" fill="#B42318">电脑睡着错过时间去补跑 35 次 · 失败 7 次（占绝大部分失败！）</text>' +
+        '<rect x="20" y="122" width="420" height="18" rx="4" fill="#FEF2F2"/>' +
+        '<rect x="20" y="122" width="224" height="18" rx="4" fill="#146C43"/>' +
+        '<rect x="244" y="122" width="84" height="18" rx="2" fill="#B42318"/>' +
+        '<text x="20" y="158" font-size="11.5" fill="#526177">铁律：先手动跑通再挂定时；挂前开防休眠；隔一阵看一眼「运行记录」。</text>' +
+      '</svg>';
+    }
+    return '<svg viewBox="0 0 480 175" role="img" aria-label="微信遥控电脑回传文件清单">' +
+      '<rect x="6" y="6" width="468" height="163" rx="8" fill="#FFFFFF" stroke="#146C43" stroke-width="2"/>' +
+      '<rect x="20" y="24" width="174" height="114" rx="8" fill="#EAF7F0" stroke="#A6DFC1"/>' +
+      '<text x="32" y="48" font-size="12.5" font-weight="700" fill="#146C43">你在微信发一句</text>' +
+      '<text x="32" y="72" font-size="11.5" fill="#0B1F40">“帮我看电脑里今天</text>' +
+      '<text x="32" y="90" font-size="11.5" fill="#0B1F40">新增了哪些文件，</text>' +
+      '<text x="32" y="108" font-size="11.5" fill="#0B1F40">发清单给我。只看不改”</text>' +
+      '<line x1="194" y1="74" x2="278" y2="74" stroke="#D86018" stroke-width="2.5"/>' +
+      '<text x="236" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#9B430E">遥控干活 →</text>' +
+      '<line x1="278" y1="100" x2="194" y2="100" stroke="#146C43" stroke-width="2.5"/>' +
+      '<text x="236" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#146C43">← 清单回微信</text>' +
+      '<rect x="280" y="24" width="180" height="114" rx="8" fill="#0B1F40"/>' +
+      '<text x="370" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">电脑端（必须在线）</text>' +
+      '<text x="370" y="76" text-anchor="middle" font-size="11.5" fill="#FFB27A">① 开机 + 联网</text>' +
+      '<text x="370" y="98" text-anchor="middle" font-size="11.5" fill="#FFB27A">② WorkBuddy 在跑</text>' +
+      '<text x="370" y="120" text-anchor="middle" font-size="11.5" fill="#A6DFC1">③ 开了锁屏防休眠</text>' +
+      '<text x="20" y="156" font-size="11.5" fill="#526177">手机 App 也能遥控，但和微信助理一样，干活的都是你那台开着的电脑。</text>' +
+    '</svg>';
+  }
+
+  function renderS2() {
+    var tabs = $('skillTabs');
+    tabs.innerHTML = '';
+    skills.forEach(function(sk, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var tried = !!state.s2.tried[i];
+      btn.className = 'skill-tab' + (state.s2.active === i ? ' on' : '');
+      btn.innerHTML =
+        '<div class="st-top"><span>' + sk.num + '</span><span class="st-ok">' + (tried ? '已试过 ✓' : sk.short) + '</span></div>' +
+        '<div class="st-name">' + sk.name + '</div>';
+      btn.addEventListener('click', function() {
+        state.s2.active = i;
+        renderS2();
+      });
+      tabs.appendChild(btn);
+    });
+
+    var cnt = s2Count();
+    $('s2Pill').textContent = '已亲手试过 ' + cnt + ' / 4 招';
+    $('s2Pill').className = 'pill ' + (cnt === 4 ? 'p-gr' : 'p-or');
+
+    var idx = state.s2.active;
+    var sk = skills[idx];
+    var ran = !!state.s2.tried[idx];
+
+    var extraBtn = '';
+    if (idx === 0 && ran) {
+      extraBtn = '<button type="button" class="btn btn-s btn-sm" id="audioInspBtn">' + (state.s2.audioInspect ? '✓ 已用放大镜查错字' : '🔎 用放大镜查哪里容易听错') + '</button>';
+    }
+    if (idx === 3 && ran) {
+      extraBtn =
+        '<button type="button" class="btn btn-sm ' + (state.s2.subTab === 'wx' ? 'btn-p' : 'btn-s') + '" id="subWxBtn">看微信遥控</button>' +
+        '<button type="button" class="btn btn-sm ' + (state.s2.subTab === 'cron' ? 'btn-p' : 'btn-s') + '" id="subCronBtn">看定时任务 95 次账本</button>';
+    }
+
+    $('skillStage').innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+        '<h3 class="card-title" style="margin:0">' + sk.num + ' · ' + sk.name + '</h3>' +
+        '<span class="pill ' + (ran ? 'p-gr' : 'p-or') + '">' + (ran ? '已体验 ✓' : '点左下方按钮试一下') + '</span>' +
+      '</div>' +
+      '<div class="compare-strip">' +
+        '<div class="cmp-box"><strong style="color:var(--muted)">以前人工做</strong>' + sk.before + '</div>' +
+        '<div class="cmp-box now"><strong style="color:var(--green)">现在用 WorkBuddy</strong>' + sk.after + '</div>' +
+      '</div>' +
+      '<div class="demo-layout">' +
+        '<div>' +
+          '<div class="demo-stage">' + renderSkillVisual(idx, ran) + '</div>' +
+          '<div class="demo-actions">' +
+            '<button type="button" class="btn btn-p btn-sm" id="runDemoBtn">' + (ran ? '✓ 已模拟运行（点此重看）' : sk.btnText) + '</button>' +
+            extraBtn +
+          '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="fb info" style="margin-top:0"><div class="fb-t">📌 原帖真实实测参考</div><div>' + sk.costNote + '</div></div>' +
+          '<div class="prompt-box">' +
+            '<div class="prompt-head"><span>这一招的一键参考指令</span><button type="button" class="btn btn-a btn-sm" id="copySkBtn" style="min-height:34px;padding:4px 10px;font-size:12px">复制指令</button></div>' +
+            '<pre class="prompt-pre" id="skPromptPre"></pre>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    $('skPromptPre').textContent = sk.prompt;
+
+    $('runDemoBtn').addEventListener('click', function() {
+      state.s2.tried[idx] = true;
+      renderS2();
+    });
+    if ($('audioInspBtn')) {
+      $('audioInspBtn').addEventListener('click', function() {
+        state.s2.audioInspect = !state.s2.audioInspect;
+        renderS2();
+      });
+    }
+    if ($('subWxBtn')) {
+      $('subWxBtn').addEventListener('click', function() { state.s2.subTab = 'wx'; renderS2(); });
+      $('subCronBtn').addEventListener('click', function() { state.s2.subTab = 'cron'; renderS2(); });
+    }
+    $('copySkBtn').addEventListener('click', function() {
+      var b = this;
+      copyText(sk.prompt, function(ok) { flashBtn(b, ok); });
+    });
+
+    updateProgress();
+  }
+
+  /* ==================== 第 3 站：4 个小白高频坑 ==================== */
+  var pits = [
+    {
+      short: '坑① 积分花太快',
+      title: '同样整理一张表格，怎么选模型才不白花积分？',
+      desc: '输入框右下角点开模型列表，每个模型后面都跟着一个倍率数字（比如 0.08x、0.50x、0.69x）。整理普通待办或抓网页这种跑腿活，怎么选最划算？',
+      svg: '<svg viewBox="0 0 360 185" role="img" aria-label="模型倍率直观对比图">' +
+        '<rect x="6" y="6" width="348" height="173" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<text x="18" y="30" font-size="13" font-weight="700" fill="#0B1F40">倍率越小越省积分（同家模型也能差 8 倍多）</text>' +
+        '<text x="18" y="58" font-size="12" fill="#146C43" font-weight="700">限时免费 · 0.00x（小活首选）</text>' +
+        '<rect x="18" y="64" width="16" height="14" rx="3" fill="#146C43"/>' +
+        '<text x="18" y="98" font-size="12" fill="#0B1F40">GLM-5.3-Flash · 0.08x</text>' +
+        '<rect x="18" y="104" width="38" height="14" rx="3" fill="#173361"/>' +
+        '<text x="18" y="138" font-size="12" fill="#9B430E" font-weight="700">GLM-5.4 · 0.69x（比上面贵 8.6 倍！）</text>' +
+        '<rect x="18" y="144" width="310" height="14" rx="3" fill="#D86018"/>' +
+      '</svg>',
+      opts: [
+        { t: '不管什么活都直接开最高的「极致 1.00x」，一步到位', ok: false, why: '太浪费了！简单翻页抄表、整理小待办开高档位，同样干完活积分能差好几倍。' },
+        { t: '简单跑腿活选「限时免费」或低倍率（如 0.08x），拿不准选「均衡」，顺手打开「经济模式」', ok: true, why: '最会过日子的用法！另外花完想看每笔明细，点「设置 → 套餐与积分 → 消耗明细」一眼全清。' },
+        { t: '随便选哪个，反正所有模型扣的积分都一模一样', ok: false, why: '差得可大了！同样是智谱，0.08x 和 0.69x 就差 8 倍多，花 3 秒看一眼倍率很值。' }
+      ]
+    },
+    {
+      short: '坑② 浏览器不动',
+      title: '同事在 Chrome 装完了 WorkBuddy 扩展，为什么还是连不上？',
+      desc: '同事想让 WorkBuddy 替他去网页里抓一张榜单表，在浏览器商店里把扩展也装好了，但回去发指令还是提示未连接。最可能漏了什么？',
+      svg: '<svg viewBox="0 0 360 185" role="img" aria-label="浏览器操控两步排查图">' +
+        '<rect x="6" y="6" width="348" height="173" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<rect x="18" y="24" width="324" height="58" rx="8" fill="#EAF7F0" stroke="#A6DFC1"/>' +
+        '<text x="32" y="48" font-size="13" font-weight="700" fill="#146C43">✓ 已完成：浏览器里装好 WorkBuddy 扩展</text>' +
+        '<text x="32" y="70" font-size="11.5" fill="#526177">Chrome / Edge / QQ 浏览器都支持</text>' +
+        '<rect x="18" y="96" width="324" height="66" rx="8" fill="#FEF7E6" stroke="#D86018" stroke-dasharray="5 4"/>' +
+        '<text x="32" y="122" font-size="13" font-weight="700" fill="#9B430E">？ 为什么工具栏图标没显示「已连接」</text>' +
+        '<text x="32" y="146" font-size="11.5" fill="#6B3803">社区里好多人卡在这一步……</text>' +
+      '</svg>',
+      opts: [
+        { t: '重装一遍电脑系统，或者把 Chrome 卸载重装', ok: false, why: '完全不用这么大动干戈，问题其实就是一个小开关没拨。' },
+        { t: '回到「设置 → 智能体 → 浏览器操控 Beta」，把「让 WorkBuddy 控制浏览器」总开关打开', ok: true, why: '一针见血！只装扩展不开总开关是用不了的；拨开后浏览器工具栏图标会显示「已连接」。' },
+        { t: '换成手机打开网页，电脑浏览器本来就用不了', ok: false, why: '浏览器操控正是在电脑 Chrome、Edge、QQ 浏览器里用的，把总开关打开就通了。' }
+      ]
+    },
+    {
+      short: '坑③ 微信没回音',
+      title: '下班把电脑关机后，在地铁上发微信派活，为什么半天没动静？',
+      desc: '白天刚绑好「微信助理」，下班顺手合盖关机走了。地铁上给微信助理发一句「帮我查一下今天的报表」，一直没回音。原因是什么？',
+      svg: '<svg viewBox="0 0 360 185" role="img" aria-label="微信助理依赖电脑开机联网图">' +
+        '<rect x="6" y="6" width="348" height="173" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<rect x="18" y="34" width="116" height="86" rx="8" fill="#EAF7F0" stroke="#146C43"/>' +
+        '<text x="76" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#146C43">微信助理</text>' +
+        '<text x="76" y="92" text-anchor="middle" font-size="11.5" fill="#0B1F40">只是遥控器</text>' +
+        '<line x1="134" y1="77" x2="206" y2="77" stroke="#B42318" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<text x="170" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#B42318">✗ 断开</text>' +
+        '<rect x="208" y="34" width="134" height="86" rx="8" fill="#FEF2F2" stroke="#B42318"/>' +
+        '<text x="275" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="#B42318">电脑已关机</text>' +
+        '<text x="275" y="92" text-anchor="middle" font-size="11.5" fill="#8A1A11">没人能读硬盘</text>' +
+        '<text x="18" y="152" font-size="11.5" fill="#526177">记住前提：电脑开着 + 联网 + WorkBuddy 在跑 + 开防休眠。</text>' +
+      '</svg>',
+      opts: [
+        { t: '微信助理只是遥控器，干活全靠电脑。需要电脑开机、联网、WorkBuddy 在跑，并开锁屏防休眠', ok: true, why: '记准这个比喻就永远不踩坑！如果不想关机，提前在设置 → 通用打开「允许锁屏运行」和「运行时防止系统休眠」，锁屏离开就行。' },
+        { t: '因为没装手机 App，换成手机 App 关机也能读电脑文件', ok: false, why: '手机 App 和微信助理一样都只是遥控器，电脑关了谁也读不到你电脑上的文件。' },
+        { t: '微信助理坏了，赶紧解绑重扫十遍', ok: false, why: '绑得没问题，纯粹是电脑关机断线了。' }
+      ]
+    },
+    {
+      short: '坑④ AI 记歪了',
+      title: '随口说过一句「这次写三行就行」，结果以后每次汇报都只剩三行',
+      desc: 'WorkBuddy 每晚会自动整理你的习惯画一份「个人档案」（记忆）。你不小心让它把一次临时要求记成了长期习惯，怎么改回来最省事？',
+      svg: '<svg viewBox="0 0 360 185" role="img" aria-label="记忆与进化编辑修正图">' +
+        '<rect x="6" y="6" width="348" height="173" rx="8" fill="#FFFFFF" stroke="#D5DBE5"/>' +
+        '<text x="18" y="30" font-size="13" font-weight="700" fill="#0B1F40">设置 → 记忆与进化 → 管理云端记忆</text>' +
+        '<rect x="18" y="44" width="324" height="68" rx="8" fill="#FEF7E6" stroke="#F0CF85"/>' +
+        '<text x="30" y="68" font-size="12" fill="#8A4B08">⚠ 记歪了：「用户永远只看三行极简版」</text>' +
+        '<text x="30" y="92" font-size="11.5" fill="#526177">（记忆本身不花积分，还能从豆包/ChatGPT 导入旧画像）</text>' +
+        '<rect x="18" y="126" width="98" height="36" rx="6" fill="#0B1F40"/><text x="67" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">编辑修正</text>' +
+        '<rect x="131" y="126" width="98" height="36" rx="6" fill="#F3F5F8" stroke="#CBD5E5"/><text x="180" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#0B1F40">导入画像</text>' +
+        '<rect x="244" y="126" width="98" height="36" rx="6" fill="#FEF2F2" stroke="#F5B8B4"/><text x="293" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#B42318">重置清空</text>' +
+      '</svg>',
+      opts: [
+        { t: '把过去所有聊天记录一条条全删掉', ok: false, why: '太费劲了！它存的是读完聊天后写的摘要画像，直接去改画像一分钟就搞定。' },
+        { t: '怕它花积分，赶紧把记忆功能永久关掉', ok: false, why: '记忆不花积分，用顺了以后不用每次重复交代背景，定期纠偏就行。' },
+        { t: '进「设置 → 记忆与进化 → 管理云端记忆」点「编辑」让它忘掉那条，以后每月花几分钟审一遍', ok: true, why: '干脆利落！另外如果你以前常在豆包、ChatGPT 里用，点这里的「导入」还能把老画像一键搬进来。' }
+      ]
+    }
+  ];
+
+  function renderS3() {
+    var tabs = $('pitTabs');
+    tabs.innerHTML = '';
+    pits.forEach(function(p, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var ok = !!state.s3.solved[i];
+      btn.className = 'pit-tab' + (state.s3.active === i ? ' on' : '') + (ok ? ' ok' : '');
+      btn.innerHTML = '<span>' + p.short + '</span><small>' + (ok ? '已避坑 ✓' : '点开看') + '</small>';
+      btn.addEventListener('click', function() { state.s3.active = i; renderS3(); });
+      tabs.appendChild(btn);
+    });
+
+    var n = s3Count();
+    $('s3Pill').textContent = '已排雷 ' + n + ' / 4 个';
+    $('s3Pill').className = 'pill ' + (n === 4 ? 'p-gr' : 'p-or');
+
+    var idx = state.s3.active;
+    var p = pits[idx];
+    var pick = state.s3.picked[idx];
+    var letters = ['A', 'B', 'C'];
+
+    var optsHtml = '';
+    p.opts.forEach(function(o, oi) {
+      var cls = 'opt-btn';
+      if (pick === oi) cls += o.ok ? ' ok' : ' err';
+      optsHtml += '<button type="button" class="' + cls + '" data-oi="' + oi + '"><span class="opt-k">' + letters[oi] + '</span><span>' + o.t + '</span></button>';
+    });
+
+    var fb = '';
+    if (pick !== undefined) {
+      var ch = p.opts[pick];
+      if (ch.ok) {
+        fb = '<div class="fb ok"><div class="fb-t">✓ 选对了（方案 ' + letters[pick] + '）</div><div>' + ch.why + '</div>' +
+          (idx < 3 ? '<div style="margin-top:10px"><button type="button" class="btn btn-p btn-sm" id="nextPitBtn">看下一个坑 →</button></div>' : '') +
+          '</div>';
+      } else {
+        fb = '<div class="fb err"><div class="fb-t">✗ 方案 ' + letters[pick] + ' 会踩坑</div><div>' + ch.why + ' 换一个再试试。</div></div>';
+      }
+    }
+
+    $('pitStage').innerHTML =
+      '<div style="margin-bottom:10px"><span class="pill p-navy">职场演练小剧场 · 依据原帖实测</span></div>' +
+      '<h3 class="card-title">' + p.title + '</h3>' +
+      '<p class="card-desc">' + p.desc + '</p>' +
+      '<div class="pit-layout">' +
+        '<div class="pit-svg">' + p.svg + '</div>' +
+        '<div><div class="opt-col" id="pitOpts">' + optsHtml + '</div>' + fb + '</div>' +
+      '</div>';
+
+    $('pitOpts').querySelectorAll('.opt-btn').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var oi = Number(this.getAttribute('data-oi'));
+        state.s3.picked[idx] = oi;
+        if (p.opts[oi].ok) state.s3.solved[idx] = true;
+        renderS3();
+      });
+    });
+    if ($('nextPitBtn')) {
+      $('nextPitBtn').addEventListener('click', function() { state.s3.active = idx + 1; renderS3(); });
+    }
+    updateProgress();
+  }
+
+  /* ==================== 第 4 站：带 1 招回日常工作用 ==================== */
+  var picks = [
+    {
+      name: '🎙️ 丢会议录音出四件套',
+      sub: '最适合周例会后直接用',
+      f1Label: '会议名称', f1Val: '本周工作场景周例会',
+      f2Label: '录音文件名（拖进对话框就行）', f2Val: '例会录音.m4a',
+      build: function(a, b) {
+        return '这是「' + a + '」的录音文件（' + b + '）。请帮我出四样东西：逐字稿、一页会议纪要、待办表（列清谁、做什么、截止时间，存成 Excel）、需要跟进的问题，放在同一个文件夹里。人名、日期、专有名词拿不准的，请标出来别替我猜。';
+      },
+      tip: '出完以后，发群前自己花 1 分钟扫一眼人名、日期和专有名词。'
+    },
+    {
+      name: '🔍 一句话翻腾讯四件套',
+      sub: '找旧纪要、旧方案、收藏干货',
+      f1Label: '想找的主题关键词', f1Val: '新人带教规范',
+      f2Label: '额外要求', f2Val: '按时间从近到远排',
+      build: function(a, b) {
+        return '帮我在关联的腾讯会议、腾讯文档、ima 知识库和 WorkBuddy 资料库里一起找找：有哪些和「' + a + '」有关的资料？请列一张表（标题、来自哪个产品、时间、一句话内容），' + b + '。没有找到的产品也请如实说明。只读，不要改任何东西。';
+      },
+      tip: '前提是先在设置里关联好 Buddy One 并开了全应用检索。它只读不写，非常安全。'
+    },
+    {
+      name: '🌐 浏览器替我抓网页成表',
+      sub: '查竞品榜单、翻评论、理数据',
+      f1Label: '要打开的网址', f1Val: 'https://www.bilibili.com/',
+      f2Label: '要整理的内容', f2Val: '前 10 条视频的标题、作者、播放量、发布时间',
+      build: function(a, b) {
+        return '用浏览器操控打开 ' + a + '，把页面上「' + b + '」逐条整理成表格，存到我的工作区。全程只看不点，不要点赞、不要评论、不要关注；遇到需要登录、验证码或者提交按钮就停下来告诉我，不要替我点提交。';
+      },
+      tip: '简单抓表活记得先把右下角模型切到「限时免费」或低倍率（如 0.08x），省积分。'
+    },
+    {
+      name: '📱 微信远程查电脑新文件',
+      sub: '出门在外用微信遥控电脑',
+      f1Label: '电脑上的文件夹名', f1Val: 'WorkBuddy 工作区',
+      f2Label: '想查的时间范围', f2Val: '今天',
+      build: function(a, b) {
+        return '帮我看一下电脑上「' + a + '」文件夹里' + b + '新增或修改了哪些文件，列个简短清单发回微信。只看不改。';
+      },
+      tip: '离开电脑前确认：电脑没关机、连着网、开了「允许锁屏运行」和「防系统休眠」。'
+    }
+  ];
+
+  var comboPrompt = '这是今天的例会录音：<拖入录音文件>。先帮我出四样东西：逐字稿、一页纪要、待办表（谁、做什么、截止时间，存成 Excel）、需要跟进的问题，放在同一个文件夹里。人名、日期、专有名词拿不准的标出来别替我猜。等我核对完待办表并手动跑通一次后，再帮我设一个定时任务：每个工作日早上 9 点读这张待办表，把还没完成的事推到我微信。';
+
+  var checks4 = [
+    { t: '核对了国内版官网与版本号', d: '官网 workbuddy.cn，点左下角头像确认版本（5.9+ 有 Buddy One，5.11+ 有浏览器操控）。' },
+    { t: '只授权专用文件夹，不交整个桌面', d: '延续第 0 课的好习惯，用专属工作区隔离文件。' },
+    { t: '需要用的开关已在设置里打开', d: '浏览器操控两步做齐，或 Buddy One 关联后打开全应用检索。' },
+    { t: '简单活先挑免费或低倍率模型试跑', d: '跑完记得看一眼右侧「产物」，定时任务隔一阵看「运行记录」。' }
+  ];
+
+  function renderPickArea() {
+    var grid = $('pickGrid');
+    grid.innerHTML = '';
+    picks.forEach(function(p, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick-card' + (state.s4.activePick === i ? ' on' : '');
+      btn.innerHTML = '<b>' + p.name + '</b><span>' + p.sub + '</span>';
+      btn.addEventListener('click', function() { state.s4.activePick = i; renderPickArea(); });
+      grid.appendChild(btn);
+    });
+
+    var cur = picks[state.s4.activePick];
+    $('pickTitle').textContent = cur.name + ' · 直接粘贴到 WorkBuddy';
+    $('pickTip').innerHTML = '<div class="fb-t">💡 用这一招时顺手记住</div><div>' + cur.tip + '</div>';
+
+    $('tweakInputs').innerHTML =
+      '<label class="field-lbl" for="tw1">' + cur.f1Label + '</label>' +
+      '<input class="text-in" id="tw1" type="text">' +
+      '<label class="field-lbl" for="tw2">' + cur.f2Label + '</label>' +
+      '<input class="text-in" id="tw2" type="text">';
+    $('tw1').value = cur.f1Val;
+    $('tw2').value = cur.f2Val;
+
+    function syncTxt() {
+      $('pickPrompt').textContent = cur.build($('tw1').value.trim() || cur.f1Val, $('tw2').value.trim() || cur.f2Val);
+    }
+    $('tw1').addEventListener('input', syncTxt);
+    $('tw2').addEventListener('input', syncTxt);
+    syncTxt();
+  }
+
+  function renderChecks4() {
+    var g = $('chkGrid');
+    g.innerHTML = '';
+    checks4.forEach(function(c, i) {
+      var lb = document.createElement('label');
+      lb.className = 'chk-item' + (state.s4.checks[i] ? ' on' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = state.s4.checks[i];
+      cb.addEventListener('change', function() {
+        state.s4.checks[i] = cb.checked;
+        renderChecks4();
+      });
+      var d = document.createElement('div');
+      d.innerHTML = '<div style="font-weight:700;font-size:15px">' + (i + 1) + '. ' + c.t + '</div><div style="font-size:13px;color:var(--muted)">' + c.d + '</div>';
+      lb.appendChild(cb);
+      lb.appendChild(d);
+      g.appendChild(lb);
+    });
+
+    var n = s4Count();
+    $('chkPill').textContent = n + ' / 4 已确认';
+    $('chkPill').className = 'pill ' + (n === 4 ? 'p-gr' : 'p-navy');
+    $('s4Pill').textContent = n === 4 ? '已就绪，可以起飞 ✓' : ('待确认 ' + n + ' / 4');
+    $('s4Pill').className = 'pill ' + (n === 4 ? 'p-gr' : 'p-or');
+    $('s4Done').style.display = n === 4 ? 'block' : 'none';
+    updateProgress();
+  }
+
+  function bindS4() {
+    $('comboPre').textContent = comboPrompt;
+    $('copyPickBtn').addEventListener('click', function() {
+      var b = this;
+      copyText($('pickPrompt').textContent, function(ok) { flashBtn(b, ok); });
+    });
+    $('copyComboBtn').addEventListener('click', function() {
+      var b = this;
+      copyText(comboPrompt, function(ok) { flashBtn(b, ok); });
+    });
+    renderPickArea();
+    renderChecks4();
+  }
+
+  /* ==================== 全局导航与重来 ==================== */
+  document.querySelectorAll('.nav-tab').forEach(function(t) {
+    t.addEventListener('click', function() { goStage(Number(this.getAttribute('data-s'))); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b) {
+    b.addEventListener('click', function() { goStage(Number(this.getAttribute('data-go'))); });
+  });
+  $('resetBtn').addEventListener('click', function() {
+    state.s1 = { brExt: false, brOn: false, boBind: false, boOn: false, eco: false, awake: false };
+    state.s2 = { active: 0, tried: {}, subTab: 'wx', audioInspect: false };
+    state.s3 = { active: 0, solved: {}, picked: {} };
+    state.s4 = { activePick: 0, checks: [false, false, false, false] };
+    $('simTag').textContent = '默认状态';
+    $('simSvg').innerHTML = svgs1.init;
+    setSimFb('info', '已重新开始', '从右边第 ① 组浏览器操控开关再点一遍吧。');
+    focusSw('card-sw1');
+    renderS1();
+    renderS2();
+    renderS3();
+    renderPickArea();
+    renderChecks4();
+    goStage(1);
+  });
+
+  bindS1();
+  renderS2();
+  renderS3();
+  bindS4();
+  updateProgress();
+})();
+</script>
+</body>
+</html>

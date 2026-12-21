@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>门店每日精准跟盯与派单总览沙盘 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.store-row-btn {
+  width: 100%;
+  text-align: left;
+  padding: 16px 18px;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.store-row-btn:hover { border-color: var(--md-navy); background: var(--md-surface); }
+.crumb-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+@media screen and (max-width: 820px) {
+  .store-row-btn { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <span>第 06 / 12 项 · 把静态报表做成一线交办工具</span>
+    </div>
+    <h1>门店每日精准跟盯与派单总览沙盘</h1>
+    <p class="lead-box">将传统「只能看总数、找不到谁去干」的日报，改造为一层穿透到底的执行台：门店负责人从全盘数字点进单店，3 秒定位待跟进客户与双责任岗位，完成派单与晚间销项复查。</p>
+  </section>
+
+  
+  <section class="kpi-grid" id="globalKpis" aria-label="全盘汇总指标"></section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>一线操作闭环沙盘：看全盘 → 点进单店 → 定位双责任岗 → 销项复查</h2>
+      <p>点击下方任意示范门店即可钻取到具体待办与责任人，勾选「标为已跟进」后全盘汇总实时联动</p>
+    </div>
+
+    <div class="panel">
+      <div id="overviewView">
+        <div style="margin-bottom:12px;font-size:0.875rem;color:var(--md-muted);">点击任意门店行进入该店当日派单详情：</div>
+        <div id="storeList"></div>
+      </div>
+
+      <div id="detailView" hidden>
+        <div class="crumb-bar">
+          <div>
+            <span class="tag tag-navy" id="detailRegion"></span>
+            <h3 id="detailName" style="display:inline-block;margin:0 0 0 8px;color:var(--md-navy);"></h3>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="statusFilter" class="select-input" aria-label="按待办状态筛选">
+              <option value="全部">全部状态</option>
+              <option value="待跟进">只看待跟进</option>
+              <option value="高优预警">只看高优预警</option>
+              <option value="已跟进">只看已跟进</option>
+            </select>
+            <button type="button" id="backOverview" class="btn btn-ghost">← 返回全盘总览</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>客户（虚构）</th>
+                <th>持券 / 事由</th>
+                <th>责任验光师</th>
+                <th>协同医助</th>
+                <th>诊前准备动作</th>
+                <th>状态与销项</th>
+              </tr>
+            </thead>
+            <tbody id="taskTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页为公开演示脱敏版本，涉及的门店名称、课程条目、人物角色与经营数据均为模拟示例，仅用于呈现结构设计与交互方法。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="05-eye-anatomy-lab.html">← 上一项：眼球探索互动实验室</a><a class="pager-link" href="07-manager-8week-coaching.html">下一项：管理者 8 周在岗带教闭环系统 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const DATA = [{"id": "S1", "name": "东城示范店", "region": "华北区", "booked": 18, "done": 11, "rev": 16.4, "tasks": [{"id": "C-101", "customer": "客户甲（青少年复查）", "voucher": "周年复查体验卡", "optom": "验光师 A", "assistant": "医助 1 号", "status": "待跟进", "action": "核对 6 个月前眼轴基线，诊前准备好对比曲线"}, {"id": "C-102", "customer": "客户乙（首诊家长）", "voucher": "屈光建档礼券", "optom": "验光师 B", "assistant": "医助 2 号", "status": "待跟进", "action": "15:00 到店，提前确认学校体检单是否携带"}, {"id": "C-103", "customer": "客户丙（老客换片）", "voucher": "老客升级券", "optom": "验光师 A", "assistant": "医助 1 号", "status": "已跟进", "action": "已完成复查与新片定制确认"}]}, {"id": "S2", "name": "海湾示范店", "region": "华北区", "booked": 14, "done": 6, "rev": 9.8, "tasks": [{"id": "C-201", "customer": "客户丁（视训评估）", "voucher": "双眼视体验券", "optom": "验光师 C", "assistant": "医助 3 号", "status": "待跟进", "action": "上次反馈读写串行，今天重点复查融像储备"}, {"id": "C-202", "customer": "客户戊（干眼复查）", "voucher": "眼表护理卡", "optom": "验光师 D", "assistant": "医助 4 号", "status": "高优预警", "action": "已逾期 3 天未约，需顾问今天 17:00 前二次触达"}, {"id": "C-203", "customer": "客户己（常规复查）", "voucher": "周年复查体验卡", "optom": "验光师 C", "assistant": "医助 3 号", "status": "已跟进", "action": "已到店并完成常规眼轴建档"}]}, {"id": "S3", "name": "南湖示范店", "region": "华南区", "booked": 21, "done": 15, "rev": 22.1, "tasks": [{"id": "C-301", "customer": "客户庚（成人渐进）", "voucher": "试戴体验券", "optom": "验光师 E", "assistant": "医助 5 号", "status": "待跟进", "action": "重点采集办公双屏距离，预留 20 分钟试戴走廊体验"}, {"id": "C-302", "customer": "客户辛（角膜接触镜复查）", "voucher": "年度护理券", "optom": "验光师 E", "assistant": "医助 6 号", "status": "已跟进", "action": "荧光配适良好，已提醒下月复查节点"}]}];
+let activeStoreId = null;
+
+function renderGlobal() {
+  let totalBooked = 0, totalDone = 0, pendingTasks = 0, totalRev = 0;
+  DATA.forEach(s => {
+    totalBooked += s.booked;
+    totalDone += s.done;
+    totalRev += s.rev;
+    pendingTasks += s.tasks.filter(t => t.status !== "已跟进").length;
+  });
+  const rate = ((totalDone / totalBooked) * 100).toFixed(1);
+  document.getElementById("globalKpis").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">当日预约持券（模拟）</div><div class="kpi-val">${totalBooked} 人</div><div class="kpi-sub">覆盖 ${DATA.length} 家虚拟示范店</div></div>
+    <div class="kpi-card"><div class="kpi-label">已完成到店跟进</div><div class="kpi-val">${totalDone} 人</div><div class="kpi-sub">整体进度 ${rate}%</div></div>
+    <div class="kpi-card"><div class="kpi-label">当前未销项重点待办</div><div class="kpi-val" style="color:var(--md-accent-text);">${pendingTasks} 条</div><div class="kpi-sub">点进单店可直接定位责任岗</div></div>
+    <div class="kpi-card"><div class="kpi-label">当日转化实绩（模拟）</div><div class="kpi-val">${totalRev.toFixed(1)} 万</div><div class="kpi-sub">汇总金额按万留 1 位小数</div></div>
+  `;
+}
+
+function renderStoreList() {
+  document.getElementById("storeList").innerHTML = DATA.map(s => {
+    const todo = s.tasks.filter(t => t.status !== "已跟进").length;
+    const pct = Math.round((s.done / s.booked) * 100);
+    return `
+      <button type="button" class="store-row-btn" data-sid="${s.id}">
+        <div>
+          <strong style="color:var(--md-navy);font-size:1.05rem;">${s.name}</strong>
+          <div style="font-size:0.8125rem;color:var(--md-muted);">${s.region} · 点击钻取责任明细</div>
+        </div>
+        <div><div style="font-size:0.75rem;color:var(--md-muted);">到店进度</div><strong>${s.done} / ${s.booked} 人（${pct}%）</strong></div>
+        <div><div style="font-size:0.75rem;color:var(--md-muted);">模拟实绩</div><strong>${s.rev.toFixed(1)} 万</strong></div>
+        <div>${todo > 0 ? `<span class="tag tag-warn">待销项 ${todo} 条</span>` : `<span class="tag tag-ok">✓ 全部销项</span>`}</div>
+        <div style="color:var(--md-navy);font-weight:700;">进入派单 →</div>
+      </button>
+    `;
+  }).join("");
+  document.querySelectorAll("[data-sid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeStoreId = btn.dataset.sid;
+      document.getElementById("statusFilter").value = "全部";
+      showDetail();
+    });
+  });
+}
+
+function statusTag(st) {
+  if (st === "已跟进") return '<span class="tag tag-ok">✓ 已跟进</span>';
+  if (st === "高优预警") return '<span class="tag tag-bad">! 高优预警</span>';
+  return '<span class="tag tag-warn">待跟进</span>';
+}
+
+function showDetail() {
+  const s = DATA.find(x => x.id === activeStoreId);
+  if (!s) return;
+  document.getElementById("overviewView").hidden = true;
+  document.getElementById("detailView").hidden = false;
+  document.getElementById("detailRegion").textContent = s.region;
+  document.getElementById("detailName").textContent = s.name + " · 当日责任派单明细";
+  const f = document.getElementById("statusFilter").value;
+  const rows = s.tasks.filter(t => f === "全部" || t.status === f);
+  document.getElementById("taskTbody").innerHTML = rows.length ? rows.map(t => `
+    <tr>
+      <td><strong>${t.customer}</strong><div style="font-size:0.75rem;color:var(--md-muted);">${t.id}</div></td>
+      <td>${t.voucher}</td>
+      <td><span class="tag tag-navy">${t.optom}</span></td>
+      <td><span class="tag tag-warm">${t.assistant}</span></td>
+      <td>${t.action}</td>
+      <td>
+        <div style="margin-bottom:8px;">${statusTag(t.status)}</div>
+        <button type="button" class="btn-chip" style="min-height:36px;padding:0 10px;font-size:0.8125rem;" data-toggle="${t.id}">
+          ${t.status === "已跟进" ? "撤回待办" : "标为已跟进"}
+        </button>
+      </td>
+    </tr>
+  `).join("") : '<tr><td colspan="6" style="text-align:center;color:var(--md-muted);">当前筛选下暂无记录。</td></tr>';
+
+  document.querySelectorAll("[data-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const task = s.tasks.find(x => x.id === btn.dataset.toggle);
+      if (!task) return;
+      if (task.status === "已跟进") {
+        task.status = "待跟进";
+        s.done = Math.max(0, s.done - 1);
+      } else {
+        task.status = "已跟进";
+        s.done = Math.min(s.booked, s.done + 1);
+      }
+      renderGlobal();
+      showDetail();
+    });
+  });
+}
+
+document.getElementById("statusFilter").addEventListener("change", showDetail);
+document.getElementById("backOverview").addEventListener("click", () => {
+  activeStoreId = null;
+  document.getElementById("detailView").hidden = true;
+  document.getElementById("overviewView").hidden = false;
+  renderStoreList();
+});
+
+renderGlobal();
+renderStoreList();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>结构化课程学习笔记范式（专业诊疗示范版） · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.notes-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.notes-shell > * { min-width: 0; }
+.toc-panel {
+  position: sticky;
+  top: 76px;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  background: var(--md-surface);
+  padding: 16px;
+}
+.toc-title { font-size: 0.875rem; font-weight: 700; color: var(--md-navy); margin: 0 0 10px; }
+.toc-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.toc-list a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: var(--md-body);
+}
+.toc-list a:hover, .toc-list a.current {
+  background: var(--md-navy);
+  color: #FFFFFF;
+}
+.note-card {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 22px 24px;
+  background: var(--md-paper);
+  margin-bottom: 20px;
+}
+.note-card h2 { margin: 0 0 12px; font-size: 1.25rem; color: var(--md-navy); }
+.note-card h3 { margin: 18px 0 8px; font-size: 1.0625rem; color: var(--md-navy); }
+.six-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.quote-item {
+  padding: 12px 14px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  font-size: 0.9375rem;
+  color: var(--md-navy);
+}
+.step-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.step-box {
+  padding: 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+}
+.step-num {
+  font-family: var(--md-mono);
+  font-weight: 700;
+  color: var(--md-accent-text);
+  font-size: 0.875rem;
+}
+mark.hl { background: #FFE0B2; color: #0B1F40; padding: 0 2px; border-radius: 2px; }
+.toc-toggle { display: none; width: 100%; margin-bottom: 12px; }
+@media screen and (max-width: 900px) {
+  .notes-shell { grid-template-columns: 1fr; }
+  .toc-panel { position: static; }
+  .toc-toggle { display: inline-flex; }
+  .toc-body.collapsed { display: none; }
+  .six-quotes, .step-flow { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill cc">Claude Code 标杆</span>
+      <span>第 02 / 12 项 · 课件与录音深度提纯</span>
+    </div>
+    <h1>结构化课程学习笔记范式（专业诊疗示范版）</h1>
+    <p class="lead-box">将近百页专业课件与现场录音转写，重构为「没上过课也能读懂、现场随时能查阈值」的交互式学习笔记。本页保留左侧展开目录、全文关键词实时高亮与模块化阅读结构，并完成匿名化脱敏。</p>
+  </section>
+
+  
+  <div class="notes-shell">
+    <aside class="toc-panel" aria-label="笔记完整展开目录与检索">
+      <button type="button" id="tocToggle" class="btn btn-ghost toc-toggle" aria-expanded="true">收起 / 展开课程目录</button>
+      <div id="tocBody" class="toc-body">
+        <p class="toc-title">全文关键词检索</p>
+        <label for="noteSearch" class="skip-link">搜索笔记正文</label>
+        <input id="noteSearch" class="search-input" style="width:100%;" type="search" placeholder="搜：泪膜、无创、阈值、睑板腺…">
+        <div id="matchHint" style="margin-top:6px;font-size:0.8125rem;color:var(--md-muted);">输入词即可高亮并过滤章节</div>
+        <p class="toc-title" style="margin-top:16px;">完整展开目录</p>
+        <ul class="toc-list">
+          <li><a href="#sec-overview">一 · 先记六句核心心法</a></li>
+          <li><a href="#sec-order">二 · 检查顺序为何无创在前</a></li>
+          <li><a href="#sec-threshold">三 · 诊断标准与分级阈值表</a></li>
+          <li><a href="#sec-mgd">四 · 睑缘与睑板腺临床判读</a></li>
+          <li><a href="#sec-method">五 · 这套笔记的 AI 提纯方法</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div id="noteContent">
+      <article id="sec-overview" class="note-card searchable">
+        <span class="tag tag-warm">模块一 · 没上过课也能一眼看懂</span>
+        <h2 style="margin-top:8px;">一、眼表与干眼鉴别诊疗 · 先记六句核心心法</h2>
+        <p>把近百页专业医学课件与现场录音转写，去掉照搬整页幻灯片的懒做法，用文字重构逻辑关系、表格与流程，让没有到现场听课的人也能顺着临床思维读懂。</p>
+        <div class="six-quotes">
+          <div class="quote-item"><strong>1. 症状与体征常分离：</strong>患者喊磨喊干，检查未必重；体征很重，早期患者可能感觉麻木。</div>
+          <div class="quote-item"><strong>2. 无创检查排最前：</strong>先看泪河高度与非侵入泪膜破裂，再做荧光染色，避免人为破坏现场。</div>
+          <div class="quote-item"><strong>3. 先分型再给方案：</strong>分清水液缺乏型、脂质异常型还是混合型，绝不能一刀切只开人工泪液。</div>
+          <div class="quote-item"><strong>4. 睑板腺看质也看量：</strong>开口堵塞、分泌物呈牙膏状，比单纯眼红更能提示蒸发过强根源。</div>
+          <div class="quote-item"><strong>5. 排除红旗警示症：</strong>单眼突发剧痛、畏光流泪或角膜明显浸润，必须先排感染与角膜病变。</div>
+          <div class="quote-item"><strong>6. 随访盯客观指标：</strong>复诊不只问「舒服点没」，要对照初诊泪膜破裂秒数与眼表染色分值。</div>
+        </div>
+      </article>
+
+      <article id="sec-order" class="note-card searchable">
+        <span class="tag tag-navy">模块二 · 临床执行顺序</span>
+        <h2 style="margin-top:8px;">二、检查顺序为什么必须「无创在前、侵入在后」？</h2>
+        <p>任何接触眼表或滴入染料的动作都会即时改变泪膜渗透压与稳定性。一旦顺序颠倒，前面没测的数据后面全失真。</p>
+        <div class="step-flow">
+          <div class="step-box">
+            <div class="step-num">STEP 1</div>
+            <strong>问诊与问卷</strong>
+            <p style="margin:6px 0 0;font-size:0.875rem;">先收主诉、用眼时长、空调环境与既往用药，量化症状分值。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 2</div>
+            <strong>无创泪膜检查</strong>
+            <p style="margin:6px 0 0;font-size:0.875rem;">测下睑泪河高度、首次泪膜破裂时间（NIBUT）与脂质层厚度。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 3</div>
+            <strong>染色与裂隙灯</strong>
+            <p style="margin:6px 0 0;font-size:0.875rem;">滴入荧光素观察角膜点染分布、睑缘充血及睫毛根部鳞屑。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-num">STEP 4</div>
+            <strong>睑板腺评估</strong>
+            <p style="margin:6px 0 0;font-size:0.875rem;">轻压观察分泌物性状与排出难易，结合红外成像判断腺体缺失比例。</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="sec-threshold" class="note-card searchable">
+        <span class="tag tag-ok">模块三 · 关键阈值速查</span>
+        <h2 style="margin-top:8px;">三、常用客观指标参考阈值对照表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>检查项目</th>
+                <th>常见正常参考</th>
+                <th>异常警示区间</th>
+                <th>临床核心提示</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>非侵入首次泪膜破裂时间</strong></td>
+                <td>≥ 10 秒</td>
+                <td>≤ 5 秒（6–9 秒为临界关注）</td>
+                <td>直接反映泪膜稳定性，需结合患者眨眼习惯综合看</td>
+              </tr>
+              <tr>
+                <td><strong>下睑中央泪河高度</strong></td>
+                <td>≥ 0.20 mm</td>
+                <td>&lt; 0.20 mm</td>
+                <td>提示水液分泌不足，需与单纯脂质层蒸发过强区分</td>
+              </tr>
+              <tr>
+                <td><strong>角膜荧光素染色</strong></td>
+                <td>无明显点染</td>
+                <td>弥漫点染或融合片染</td>
+                <td>判断上皮损伤程度，下方染色多见暴露或眨眼不全</td>
+              </tr>
+              <tr>
+                <td><strong>睑板腺分泌物性状</strong></td>
+                <td>清亮透明油状</td>
+                <td>浑浊颗粒、牙膏状或挤不出</td>
+                <td>提示睑板腺功能障碍，需同步评估热敷、理疗与睑缘清洁</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px;font-size:0.875rem;color:var(--md-muted);">注：以上为教学示范口径，具体临床诊疗必须结合患者个体检查结果与现行权威诊疗指南，由执业医师综合判定。</p>
+      </article>
+
+      <article id="sec-mgd" class="note-card searchable">
+        <span class="tag tag-warn">模块四 · 避坑与鉴别</span>
+        <h2 style="margin-top:8px;">四、睑缘与睑板腺判读的 3 个高频误区</h2>
+        <ul style="margin:0;padding-left:20px;">
+          <li><strong>误区 1：只滴润眼液不治睑缘</strong> —— 若根源是腺体开口堵塞导致脂质层缺油，泪液蒸发速度依然很快，患者会觉得「滴了 5 分钟又干」。</li>
+          <li><strong>误区 2：把过敏性结膜炎当干眼治</strong> —— 剧烈眼痒、揉眼后加重、结膜乳头明显，往往以过敏为主导或与干眼并存，必须双向鉴别。</li>
+          <li><strong>误区 3：漏看瞬目不全与长期屏幕用眼</strong> —— 专注盯屏时眨眼频率骤降且上下睑闭合不严，会显著加速下方角膜干燥。</li>
+        </ul>
+      </article>
+
+      <article id="sec-method" class="note-card searchable">
+        <div class="navy-band">
+          <h2 style="font-size:1.25rem;margin-bottom:8px;">五、这套「结构化学习笔记」背后的 AI 制作标准</h2>
+          <p style="margin:0 0 12px;">这份样稿直接定型了后续整套专业课程的 AI 学习笔记生产线，核心守住 4 条铁律：</p>
+          <ul style="margin:0;padding-left:20px;color:#E5EDF8;">
+            <li><strong>先校热词再提纯：</strong>先核对录音转写中的医学专词错字，绝不把语音听错的术语写进正式笔记；</li>
+            <li><strong>文字重构替代贴截图：</strong>把散落 90 多页 PPT 的碎片重组为「主线 → 流程 → 阈值表 → 避坑卡」；</li>
+            <li><strong>按学习问题编排而非按 PPT 页码照抄：</strong>确保没听过课的读者也能一次读通；</li>
+            <li><strong>左侧展开目录 + 全文实时搜索：</strong>临床查阈值、考前复习 3 秒直达对应段落。</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页已按匿名专业教学样板脱敏，移除机构与个人实名信息，仅保留结构化笔记版式、目录检索交互与通用眼科基础教学逻辑。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="01-course-catalog.html">← 上一项：上千门课程库重组与检索引擎</a><a class="pager-link" href="03-summit-action-notes.html">下一项：大型峰会 15 课系统学习与转化笔记 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+const searchInput = document.getElementById("noteSearch");
+const cards = Array.from(document.querySelectorAll(".searchable"));
+const originals = cards.map(c => c.innerHTML);
+const matchHint = document.getElementById("matchHint");
+const tocToggle = document.getElementById("tocToggle");
+const tocBody = document.getElementById("tocBody");
+
+function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function highlightNode(el, re) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  let hits = 0;
+  nodes.forEach(node => {
+    const val = node.nodeValue;
+    if (!val || !re.test(val)) return;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    val.replace(re, (m, offset) => {
+      if (offset > last) frag.appendChild(document.createTextNode(val.slice(last, offset)));
+      const mk = document.createElement("mark");
+      mk.className = "hl";
+      mk.textContent = m;
+      frag.appendChild(mk);
+      hits++;
+      last = offset + m.length;
+    });
+    if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  return hits;
+}
+
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim();
+  let totalHits = 0;
+  let shownCards = 0;
+  cards.forEach((c, idx) => {
+    c.innerHTML = originals[idx];
+    if (!q) {
+      c.style.display = "";
+      shownCards++;
+      return;
+    }
+    const re = new RegExp(escapeReg(q), "gi");
+    const h = highlightNode(c, re);
+    if (h > 0) {
+      c.style.display = "";
+      totalHits += h;
+      shownCards++;
+    } else {
+      c.style.display = "none";
+    }
+  });
+  matchHint.textContent = q
+    ? ("命中 " + shownCards + " 个章节，共 " + totalHits + " 处高亮")
+    : "输入词即可高亮并过滤章节";
+});
+
+tocToggle.addEventListener("click", () => {
+  const collapsed = tocBody.classList.toggle("collapsed");
+  tocToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+});
+
+</script>
+</body>
+</html>

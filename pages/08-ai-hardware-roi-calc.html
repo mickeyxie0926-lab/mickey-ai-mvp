@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 硬件试点收益测算与客群结构模拟器 · Mickey AI 实战标杆 MVP</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.calc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.calc-grid > * { min-width: 0; }
+.ctrl-group { margin-bottom: 14px; }
+.ctrl-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; margin-bottom: 4px; }
+.ctrl-group input[type="range"] { width: 100%; accent-color: var(--md-navy); height: 32px; cursor: pointer; }
+.metric-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.trap-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+}
+.trap-box p { color: #D5E0F0; margin: 6px 0 0; font-size: 0.9rem; }
+@media screen and (max-width: 900px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主体内容</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <a class="back-btn" href="../index.html">← 返回 12 强展厅</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="page-hero">
+    <div class="hero-kicker">
+      <span class="camp-pill codex">Codex 标杆</span>
+      <span>第 08 / 12 项 · 先算账再试点、先防误判再归因</span>
+    </div>
+    <h1>AI 硬件试点收益测算与客群结构模拟器</h1>
+    <p class="lead-box">把复杂的老板投资决策测算表变成直观的交互式沙盘：左侧先在不同覆盖率与转化假设下看清投入产出边界，右侧用滑块亲眼验证「客群结构变化如何制造综合客单假象」，避免拿错误归因盲目扩采购。</p>
+  </section>
+
+  
+  <div class="calc-grid">
+    <section class="panel">
+      <span class="tag tag-navy">模块一 · 试点值不值得投？</span>
+      <h2 style="margin:10px 0 6px;font-size:1.25rem;color:var(--md-navy);">AI 硬件试点情景测算器（模拟测算）</h2>
+      <p style="margin:0 0 16px;font-size:0.9rem;color:var(--md-muted);">拖动下方假设滑块，提前看清不同覆盖率与转化改善下的投入产出比，再决定要不要扩大采购。</p>
+
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rVisits">单店月均有效接待人次</label><strong id="vVisits">420 人</strong></div>
+        <input id="rVisits" type="range" min="200" max="800" step="20" value="420">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rCov">硬件录音 / 辅助有效覆盖率</label><strong id="vCov">65%</strong></div>
+        <input id="rCov" type="range" min="20" max="95" step="5" value="65">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rLift">覆盖人群转化率净提升</label><strong id="vLift">+3.5 个百分点</strong></div>
+        <input id="rLift" type="range" min="0.5" max="8.0" step="0.5" value="3.5">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rMargin">单客毛利贡献（虚构示例）</label><strong id="vMargin">1,100 元</strong></div>
+        <input id="rMargin" type="range" min="500" max="2000" step="100" value="1100">
+      </div>
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rCost">单店月度总成本（设备摊销 + 服务费）</label><strong id="vCost">3,600 元 / 月</strong></div>
+        <input id="rCost" type="range" min="1500" max="8000" step="300" value="3600">
+      </div>
+
+      <div class="metric-pair">
+        <div class="kpi-card">
+          <div class="kpi-label">月均增量毛利（模拟）</div>
+          <div class="kpi-val" id="outGain">1.0 万</div>
+          <div class="kpi-sub" id="outOrders">约新增 9.6 单 / 月</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">月度净收益与 ROI</div>
+          <div class="kpi-val" id="outRoi">2.9x</div>
+          <div class="kpi-sub" id="outNet">净增 0.7 万 / 月</div>
+        </div>
+      </div>
+      <div id="roiVerdict" style="margin-top:14px;"></div>
+    </section>
+
+    <section class="panel">
+      <span class="tag tag-warm">模块二 · 经营复盘高频陷阱（辛普森悖论）</span>
+      <h2 style="margin:10px 0 6px;font-size:1.25rem;color:var(--md-navy);">客群结构变化如何「制造」综合客单错觉？</h2>
+      <p style="margin:0 0 16px;font-size:0.9rem;color:var(--md-muted);">下面锁定「新客单价 1,200 元」「老客单价 3,200 元」<strong>一分钱不变</strong>。请你只拖动下方「老客占比」滑块，看综合客单价如何剧烈跳动：</p>
+
+      <div class="metric-pair" style="margin-top:0;margin-bottom:16px;">
+        <div class="kpi-card">
+          <div class="kpi-label">新客单价（固定不变）</div>
+          <div class="kpi-val">1,200 元</div>
+          <div class="kpi-sub">未涨价、未降价</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">老客单价（固定不变）</div>
+          <div class="kpi-val">3,200 元</div>
+          <div class="kpi-sub">未涨价、未降价</div>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-top"><label for="rMix">拖动改变：老客成交占比（其余为新客）</label><strong id="vMix">老客 40% / 新客 60%</strong></div>
+        <input id="rMix" type="range" min="15" max="80" step="5" value="40">
+      </div>
+
+      <div class="trap-box">
+        <div style="font-size:0.875rem;color:#CBD7EA;">当前综合客单价（纯结构合成结果）</div>
+        <div class="navy-num" id="mixAvg">2,000 元</div>
+        <p id="mixExplain"></p>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 16px;background:var(--md-surface);border-radius:var(--md-radius);font-size:0.875rem;">
+        <strong style="color:var(--md-navy);">试点复盘铁律：</strong>
+        <p style="margin:6px 0 0;">评估任何 AI 工具或新硬件试点有没有真效果，绝不能只拿「试点前后的综合客单价」一口咬定功劳——必须按新老客分层、对照同周期未试点门店，排除客群结构漂移的干扰。</p>
+      </div>
+    </section>
+  </div>
+
+
+  <div class="notice-bar" role="note">
+    <strong>脱敏与展示说明：</strong>本页全部价格、客单、接待人次与毛利参数均为模拟演示值（明确标注「模拟测算」），不代表任何企业真实报价或经营阈值。
+  </div>
+
+  <nav class="pager-nav" aria-label="相邻标杆导航">
+    <a class="pager-link" href="07-manager-8week-coaching.html">← 上一项：管理者 8 周在岗带教闭环系统</a><a class="pager-link" href="09-cloud-gpu-video-factory.html">下一项：全云端显卡 + 专属声模 + 零真人课程视频工厂 →</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（三大 AI 阵营 × 12 项高标准示范）</span>
+    <span>全站纯静态离线自包含 · 零外链依赖</span>
+  </div>
+</footer>
+
+<script>
+
+function updateRoi() {
+  const visits = Number(document.getElementById("rVisits").value);
+  const cov = Number(document.getElementById("rCov").value) / 100;
+  const lift = Number(document.getElementById("rLift").value) / 100;
+  const margin = Number(document.getElementById("rMargin").value);
+  const cost = Number(document.getElementById("rCost").value);
+
+  document.getElementById("vVisits").textContent = visits + " 人";
+  document.getElementById("vCov").textContent = Math.round(cov * 100) + "%";
+  document.getElementById("vLift").textContent = "+" + (lift * 100).toFixed(1) + " 个百分点";
+  document.getElementById("vMargin").textContent = margin.toLocaleString() + " 元";
+  document.getElementById("vCost").textContent = cost.toLocaleString() + " 元 / 月";
+
+  const addOrders = visits * cov * lift;
+  const gainYuan = addOrders * margin;
+  const netYuan = gainYuan - cost;
+  const roi = gainYuan / cost;
+
+  document.getElementById("outGain").textContent = (gainYuan / 10000).toFixed(1) + " 万";
+  document.getElementById("outOrders").textContent = `约新增 ${addOrders.toFixed(1)} 单 / 月（${Math.round(gainYuan).toLocaleString()} 元）`;
+  document.getElementById("outRoi").textContent = roi.toFixed(2) + "x";
+  document.getElementById("outNet").textContent = `月净贡献 ${(netYuan / 10000).toFixed(1)} 万（${Math.round(netYuan).toLocaleString()} 元）`;
+
+  const v = document.getElementById("roiVerdict");
+  if (roi >= 2.0) {
+    v.innerHTML = '<span class="tag tag-ok">✓ 模拟测算显著为正：建议按 2–3 家对照店先跑 4 周验证真实覆盖率</span>';
+  } else if (roi >= 1.0) {
+    v.innerHTML = '<span class="tag tag-warn">! 处于盈亏边缘：覆盖率或转化提升稍低即可能倒挂，建议先压低成本再试</span>';
+  } else {
+    v.innerHTML = '<span class="tag tag-bad">✕ 当前假设下投入大于产出：暂不建议上马采购</span>';
+  }
+}
+
+function updateMix() {
+  const oldPct = Number(document.getElementById("rMix").value);
+  const newPct = 100 - oldPct;
+  document.getElementById("vMix").textContent = `老客 ${oldPct}% / 新客 ${newPct}%`;
+  const avg = Math.round((oldPct * 3200 + newPct * 1200) / 100);
+  const base = 2000;
+  const diff = avg - base;
+  document.getElementById("mixAvg").textContent = avg.toLocaleString() + " 元";
+  const sign = diff >= 0 ? ("+" + diff) : String(diff);
+  document.getElementById("mixExplain").textContent =
+    `相较基准（老客 40% 时 2,000 元），综合客单凭空变化了 ${sign} 元——尽管新客与老客各自的客单价一分钱都没有变！如果直接拿它给硬件记功或问责，就会得出完全错误的经营判断。`;
+}
+
+["rVisits", "rCov", "rLift", "rMargin", "rCost"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateRoi);
+});
+document.getElementById("rMix").addEventListener("input", updateMix);
+updateRoi();
+updateMix();
+
+</script>
+</body>
+</html>

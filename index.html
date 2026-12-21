@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mickey · AI 实战标杆展厅 MVP（三大阵营 × 12 强）</title>
+<style>
+
+:root {
+  --md-navy: #0B1F40;
+  --md-navy-2: #16325C;
+  --md-accent: #D86018;
+  --md-accent-text: #9B430E;
+  --md-paper: #FFFFFF;
+  --md-surface: #F4F6FA;
+  --md-warm: #FBF3EE;
+  --md-line: #D5DBE5;
+  --md-line-strong: #B6C1D2;
+  --md-text: #0B1F40;
+  --md-body: #24344D;
+  --md-muted: #526177;
+  --md-ok: #136F48;
+  --md-ok-bg: #EAF6F0;
+  --md-warn: #9A5B06;
+  --md-warn-bg: #FDF5E6;
+  --md-bad: #B3261E;
+  --md-bad-bg: #FDEEEC;
+  --md-font: "Fira Code", "Microsoft YaHei", sans-serif;
+  --md-mono: "Fira Code", "Microsoft YaHei", monospace;
+  --md-content: 1184px;
+  --md-radius: 6px;
+  --md-radius-lg: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--md-font);
+  color: var(--md-body);
+  background: var(--md-paper);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: var(--md-navy); text-decoration: none; }
+a:hover { color: var(--md-accent-text); }
+
+button, input, select, textarea {
+  font-family: var(--md-font);
+  font-size: 0.9375rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-accent-text);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 12px 16px;
+  background: var(--md-navy);
+  color: #FFFFFF;
+  z-index: 999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--md-line);
+}
+.topbar-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--md-navy);
+  min-height: 44px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-family: var(--md-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.back-btn:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border: 1px solid var(--md-line);
+  background: var(--md-surface);
+  color: var(--md-navy);
+}
+.camp-pill.cc { background: #EEF3FA; border-color: #C4D3EA; color: #163A70; }
+.camp-pill.codex { background: #EDF6F2; border-color: #B9DFCE; color: #135A3B; }
+.camp-pill.agy { background: var(--md-warm); border-color: #EBC8B2; color: var(--md-accent-text); }
+
+.wrap {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.page-hero {
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--md-navy);
+  margin-bottom: 32px;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+.page-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  color: var(--md-navy);
+  letter-spacing: -0.01em;
+}
+.lead-box {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--md-warm);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--md-line);
+  margin-bottom: 20px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--md-navy);
+}
+.section-head p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.navy-band {
+  background: var(--md-navy);
+  color: #FFFFFF;
+  border-radius: var(--md-radius-lg);
+  padding: 24px 28px;
+}
+.navy-band h2, .navy-band h3 { color: #FFFFFF; margin-top: 0; }
+.navy-band p { color: #D5E0F0; }
+.navy-num {
+  font-family: var(--md-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: #FFB27A;
+  line-height: 1.2;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 0.8125rem; color: var(--md-muted); margin-bottom: 6px; }
+.kpi-val {
+  font-family: var(--md-mono);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--md-navy);
+  line-height: 1.25;
+}
+.kpi-sub { font-size: 0.8125rem; color: var(--md-muted); margin-top: 4px; }
+
+.panel {
+  background: var(--md-paper);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+.panel-muted {
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 22px;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .kpi-grid > * { min-width: 0; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-navy);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: var(--md-navy-2); color: #FFFFFF; }
+.btn-ghost {
+  background: var(--md-paper);
+  color: var(--md-navy);
+  border-color: var(--md-line-strong);
+}
+.btn-ghost:hover {
+  background: var(--md-surface);
+  border-color: var(--md-navy);
+  color: var(--md-navy);
+}
+.btn-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  border: 1px solid var(--md-line-strong);
+  background: var(--md-paper);
+  color: var(--md-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-chip:hover { background: var(--md-surface); }
+.btn-chip[aria-pressed="true"], .btn-chip.active {
+  background: var(--md-navy);
+  border-color: var(--md-navy);
+  color: #FFFFFF;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.search-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+.select-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  color: var(--md-navy);
+  background: var(--md-paper);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+th {
+  background: #E8ECF3;
+  color: var(--md-navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line-strong);
+  white-space: nowrap;
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--md-line);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #F8FAFD; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  max-width: 100%;
+  line-height: 1.45;
+}
+.tag-ok { background: var(--md-ok-bg); color: var(--md-ok); }
+.tag-warn { background: var(--md-warn-bg); color: var(--md-warn); }
+.tag-bad { background: var(--md-bad-bg); color: var(--md-bad); }
+.tag-navy { background: #E8ECF3; color: var(--md-navy); }
+.tag-warm { background: var(--md-warm); color: var(--md-accent-text); }
+
+.notice-bar {
+  margin-top: 40px;
+  padding: 16px 20px;
+  border-radius: var(--md-radius);
+  background: var(--md-surface);
+  border: 1px solid var(--md-line);
+  font-size: 0.875rem;
+  color: var(--md-muted);
+}
+
+.site-footer {
+  border-top: 1px solid var(--md-line);
+  background: var(--md-surface);
+  padding: 24px;
+  color: var(--md-muted);
+  font-size: 0.875rem;
+}
+.footer-inner {
+  max-width: var(--md-content);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pager-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--md-line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--md-line-strong);
+  border-radius: var(--md-radius);
+  background: var(--md-paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pager-link:hover { background: var(--md-surface); border-color: var(--md-navy); }
+
+@media screen and (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 680px) {
+  .topbar-inner { padding: 10px 16px; }
+  .wrap { padding: 24px 16px 48px; }
+  .kpi-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .navy-band { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+.hero-home {
+  padding: 44px 0 32px;
+  border-bottom: 2px solid var(--md-navy);
+}
+.hero-home h1 {
+  margin: 12px 0 14px;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  line-height: 1.2;
+  color: var(--md-navy);
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  max-width: 820px;
+  margin: 0 0 24px;
+  font-size: 1.0625rem;
+  color: var(--md-body);
+}
+.camp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.camp-box {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 18px 20px;
+  background: var(--md-surface);
+}
+.camp-box h3 { margin: 8px 0 6px; font-size: 1.0625rem; color: var(--md-navy); }
+.camp-box p { margin: 0; font-size: 0.875rem; color: var(--md-muted); }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.mvp-card {
+  border: 1px solid var(--md-line);
+  border-radius: var(--md-radius-lg);
+  padding: 20px 20px 18px;
+  background: var(--md-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+.mvp-card:hover {
+  border-color: var(--md-navy);
+  transform: translateY(-2px);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.card-seq {
+  font-family: var(--md-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--md-muted);
+}
+.mvp-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--md-navy);
+}
+.mvp-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--md-body);
+}
+.card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--md-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.card-action-hint {
+  font-size: 0.8125rem;
+  color: var(--md-accent-text);
+  font-weight: 600;
+}
+.enter-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--md-radius);
+  background: var(--md-navy);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.enter-link:hover { background: var(--md-navy-2); color: #FFFFFF; }
+
+@media screen and (max-width: 1024px) {
+  .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 720px) {
+  .camp-summary, .cards-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#showcase">跳到 12 强标杆展厅</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="index.html">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span>Mickey · AI 实战标杆展厅 MVP</span>
+    </a>
+    <div class="topbar-meta">
+      <span class="camp-pill cc">Claude Code × 4</span>
+      <span class="camp-pill codex">Codex × 4</span>
+      <span class="camp-pill agy">Google Antigravity × 4</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:12px;">
+  <section class="hero-home">
+    <div class="hero-kicker">
+      <span class="tag tag-warm">公开脱敏展厅 · MVP 1.0</span>
+      <span>从非技术经营者视角出发，把三大 AI 阵营打磨出的 12 个最高标准项目做成可点可玩的互动示范</span>
+    </div>
+    <h1>三大 AI 协同实战 · 12 强标杆展厅</h1>
+    <p class="hero-sub">这里不放空洞概念，只收录经过真实业务与工程实战筛选的 12 项代表作：覆盖上千门课重组、深度笔记提纯、眼球互动仿真、一线精准跟盯、8 周在岗带教、ROI 客群测算、全云端显卡视频工厂与双脑工程底座。每一页均可直接点开互动体验。</p>
+
+    <div class="kpi-grid" aria-label="展厅概览指标">
+      <div class="kpi-card">
+        <div class="kpi-label">入选最高标准标杆</div>
+        <div class="kpi-val">12 项</div>
+        <div class="kpi-sub">三大阵营各严选 4 席</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">全站可交互体验页</div>
+        <div class="kpi-val">13 个</div>
+        <div class="kpi-sub">含 1 套实景可通关演练台</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">数据与隐私合规</div>
+        <div class="kpi-val">100% 脱敏</div>
+        <div class="kpi-sub">零公司真数、零真人肖像音轨</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">技术自包含标准</div>
+        <div class="kpi-val">零外链依赖</div>
+        <div class="kpi-sub">电脑与手机浏览器均秒开</div>
+      </div>
+    </div>
+
+    <div class="camp-summary" aria-label="三大 AI 阵营定位">
+      <div class="camp-box">
+        <span class="camp-pill cc">Claude Code · 4 项</span>
+        <h3>复杂知识重组与深度萃取</h3>
+        <p>擅长将海量混乱课库、百页专业课件、行业峰会与伙伴复盘，重组为一眼读懂的结构化系统。</p>
+      </div>
+      <div class="camp-box">
+        <span class="camp-pill codex">Codex · 4 项</span>
+        <h3>互动教学与一线精准工具</h3>
+        <p>横跨互动实验教学、一线派单跟盯、8 周在岗带教与投资收益测算，让经营动作直接可操作。</p>
+      </div>
+      <div class="camp-box">
+        <span class="camp-pill agy">Google Antigravity · 4 项</span>
+        <h3>全云端生产与多模型工程</h3>
+        <p>打通全云端显卡视频工厂、静动双库视觉资产、工业化课程包与双脑协同验收底座。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" class="section">
+    <div class="section-head">
+      <h2>探索全部 12 强标杆项目</h2>
+      <p id="countText">当前显示 12 / 12 项标杆</p>
+    </div>
+
+    <div class="toolbar" role="group" aria-label="按 AI 阵营筛选">
+      <button type="button" class="btn-chip active" data-camp="all" aria-pressed="true">全部阵营（12）</button>
+      <button type="button" class="btn-chip" data-camp="cc" aria-pressed="false">Claude Code（4）</button>
+      <button type="button" class="btn-chip" data-camp="codex" aria-pressed="false">Codex（4）</button>
+      <button type="button" class="btn-chip" data-camp="agy" aria-pressed="false">Google Antigravity（4）</button>
+    </div>
+
+    <div class="toolbar">
+      <label for="homeSearch" class="skip-link">按关键词搜索 12 强项目</label>
+      <input id="homeSearch" class="search-input" type="search" placeholder="搜索主题，例如：视频、眼球、课库、复盘、带教、ROI、双脑…">
+      <label for="domainSelect" class="skip-link">按能力维度筛选</label>
+      <select id="domainSelect" class="select-input">
+        <option value="all">全部能力维度</option>
+        <option value="知识萃取">知识萃取</option>
+        <option value="互动教学">互动教学</option>
+        <option value="经营工具">经营工具</option>
+        <option value="云端工程">云端工程</option>
+      </select>
+      <button type="button" id="homeReset" class="btn btn-ghost">重置</button>
+    </div>
+
+    <div id="cardsGrid" class="cards-grid"></div>
+  </section>
+
+  <section class="section">
+    <div class="navy-band">
+      <h2 style="font-size:1.25rem;margin-bottom:8px;">公开展示原则与安全边界声明</h2>
+      <p style="margin:0;">本展厅作为 AI 实战工程能力的公开 MVP 样本，严格恪守商业保密与个人隐私底线：凡涉及真实企业经营数字、合作门店、学员与客户名单、内部课件原图及个人肖像声模的项目，均已在上线前替换为完全虚构的示范数据、纯矢量自制交互图或工程方法论拆解页，绝不包含任何未授权的真实隐私与机密材料。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Mickey · AI 实战标杆展厅 MVP（GitHub Pages 公开版）</span>
+    <span>统一遵循白底深蓝橙设计基线 · 零外链纯静态自包含</span>
+  </div>
+</footer>
+
+<script>
+const ITEMS = [{"seq": "01", "camp": "cc", "camp_label": "Claude Code", "domain": "知识萃取", "title": "上千门课程库重组与多维检索引擎", "href": "pages/01-course-catalog.html", "summary": "把杂乱无章的上千门在线课重切为最小学习单元，用互斥主类加跨层标签和强制摘要，实现 3 秒找课。", "action": "可体验：四维联动选课检索"}, {"seq": "02", "camp": "cc", "camp_label": "Claude Code", "domain": "知识萃取", "title": "结构化课程学习笔记范式（专业诊疗示范版）", "href": "pages/02-clinical-study-notes.html", "summary": "抛弃整页贴 PPT 截图，把近百页专业课件与录音提纯为没听过课也能读懂的高质感结构化笔记。", "action": "可体验：展开目录 + 全文高亮搜"}, {"seq": "03", "camp": "cc", "camp_label": "Claude Code", "domain": "知识萃取", "title": "大型峰会 15 课系统学习与转化笔记范式", "href": "pages/03-summit-action-notes.html", "summary": "将 15 门行业大课压缩为「共识、课程、四层行动分流、90 天轻嵌入」，直接对接经营周会。", "action": "可体验：四层行动决策筛选"}, {"seq": "04", "camp": "cc", "camp_label": "Claude Code", "domain": "经营工具", "title": "伙伴门店经营阶段复盘系统", "href": "pages/04-partner-store-review.html", "summary": "用「成绩、亮点、做法、机会、跟进」五段结构替代扣分式批评，把数据复盘转成一线愿意照干的动作。", "action": "可体验：4 家示范店切换与销项"}, {"seq": "05", "camp": "codex", "camp_label": "Codex", "domain": "互动教学", "title": "眼球探索互动实验室（纯矢量脱敏版）", "href": "pages/05-eye-anatomy-lab.html", "summary": "把抽象解剖讲义做成可点结构、可拖眼轴看焦点偏移、答错即反馈的离线互动实验室。", "action": "可体验：动态光学仿真 + 5 题闯关"}, {"seq": "06", "camp": "codex", "camp_label": "Codex", "domain": "经营工具", "title": "门店每日精准跟盯与派单总览沙盘", "href": "pages/06-daily-store-tracker.html", "summary": "把只能看总数的静态日报升级为一层钻透到责任验光师与医助的当日派单执行台。", "action": "可体验：全盘钻取单店与派单销项"}, {"seq": "07", "camp": "codex", "camp_label": "Codex", "domain": "互动教学", "title": "管理者 8 周在岗带教闭环系统", "href": "pages/07-manager-8week-coaching.html", "summary": "串起 AI 预演、现场实操、标准化留证与双周导师复核，让管理培训真正落在门店行为上。", "action": "可体验：选任意开营日自动排 8 周"}, {"seq": "08", "camp": "codex", "camp_label": "Codex", "domain": "经营工具", "title": "AI 硬件试点收益测算与客群结构模拟器", "href": "pages/08-ai-hardware-roi-calc.html", "summary": "采购前先看不同覆盖率下的 ROI 边界，并用滑块现场揭示「客群比例变化制造客单错觉」陷阱。", "action": "可体验：ROI 测算 + 客群陷阱模拟"}, {"seq": "09", "camp": "agy", "camp_label": "Google Antigravity", "domain": "云端工程", "title": "全云端显卡 + 专属声模 + 零真人课程视频工厂", "href": "pages/09-cloud-gpu-video-factory.html", "summary": "轻薄本远程编排云显卡、提纯专属高阶声模、根治多音字并批量合成 1080p 课片，零月费订阅。", "action": "可体验：6 步架构拆解 + 成本测算"}, {"seq": "10", "camp": "agy", "camp_label": "Google Antigravity", "domain": "云端工程", "title": "「静动双库」高一致性个人视觉资产体系", "href": "pages/10-visual-asset-system.html", "summary": "静态 2K 母版库锁五官穿搭、动态参考库锁神态手势，配七大质检铁律彻底告别 AI 抽卡变脸。", "action": "可体验：场景路由器 + 7 维质检卡"}, {"seq": "11", "camp": "agy", "camp_label": "Google Antigravity", "domain": "互动教学", "title": "工业化课程交付体系 + 实景 WorkBuddy 演练台", "href": "pages/11-industrial-course-delivery.html", "summary": "将 8 课视频、讲稿、考评码、任务单与 3 套互动演练台收口单人维护，并内置完整实景演练台试玩。", "action": "可体验：体系全景 + 直达 4 站闯关"}, {"seq": "12", "camp": "agy", "camp_label": "Google Antigravity", "domain": "云端工程", "title": "双脑协同工程底座与知识库工作台", "href": "pages/12-dual-brain-platform.html", "summary": "规划把关、受控施工、独立回源审查与五层验收不代签闭环，把多 AI 协作做成稳健工程。", "action": "可体验：双脑闭环沙盘 + 五层门禁"}];
+let activeCamp = "all";
+const grid = document.getElementById("cardsGrid");
+const searchEl = document.getElementById("homeSearch");
+const domainEl = document.getElementById("domainSelect");
+const countEl = document.getElementById("countText");
+
+function render() {
+  const kw = searchEl.value.trim().toLowerCase();
+  const dom = domainEl.value;
+  const list = ITEMS.filter(it => {
+    if (activeCamp !== "all" && it.camp !== activeCamp) return false;
+    if (dom !== "all" && it.domain !== dom) return false;
+    if (kw) {
+      const blob = (it.title + " " + it.summary + " " + it.camp_label + " " + it.domain + " " + it.action).toLowerCase();
+      if (!blob.includes(kw)) return false;
+    }
+    return true;
+  });
+  countEl.textContent = `当前显示 ${list.length} / ${ITEMS.length} 项标杆`;
+  if (!list.length) {
+    grid.innerHTML = '<div class="panel-muted" style="grid-column:1/-1;text-align:center;">未找到匹配标杆，请清空关键词或切换筛选重试。</div>';
+    return;
+  }
+  grid.innerHTML = list.map(it => `
+    <article class="mvp-card">
+      <div class="card-top">
+        <span class="camp-pill ${it.camp}">${it.camp_label}</span>
+        <span class="card-seq">#${it.seq} · ${it.domain}</span>
+      </div>
+      <h3>${it.title}</h3>
+      <p>${it.summary}</p>
+      <div class="card-foot">
+        <span class="card-action-hint">${it.action}</span>
+        <a class="enter-link" href="${it.href}">进入体验 →</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll("[data-camp]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCamp = btn.dataset.camp;
+    document.querySelectorAll("[data-camp]").forEach(b => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+  });
+});
+searchEl.addEventListener("input", render);
+domainEl.addEventListener("change", render);
+document.getElementById("homeReset").addEventListener("click", () => {
+  activeCamp = "all";
+  searchEl.value = "";
+  domainEl.value = "all";
+  document.querySelectorAll("[data-camp]").forEach(b => {
+    const on = b.dataset.camp === "all";
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  render();
+});
+render();
+</script>
+</body>
+</html>
